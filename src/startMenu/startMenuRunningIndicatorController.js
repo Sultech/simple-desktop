@@ -178,8 +178,6 @@ export class StartMenuRunningIndicatorController {
             x: 0,
             y: 0,
             length: INDICATOR_LENGTH,
-            cross: 0,
-            inset: 0,
             thickness: this._settings.get_int('running-indicator-size'),
             position,
             style: this._settings.get_string('running-indicator-style'),

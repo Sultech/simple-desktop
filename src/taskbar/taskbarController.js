@@ -1431,6 +1431,7 @@ export class TaskbarController {
             return;
 
         item._taskbarStateKey = stateKey;
+        this._syncItemLabel(item);
         this._syncClassicHighlight(item);
         this._updateIndicatorGeometry(item, animate);
         if (item._taskbarProgressBar.visible)
@@ -1440,7 +1441,6 @@ export class TaskbarController {
             : running
                 ? `${app.get_name()}, ${_('running')}`
                 : app.get_name();
-        this._syncItemLabel(item);
     }
 
     queueIconGeometryUpdate() {

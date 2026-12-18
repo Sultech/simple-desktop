@@ -316,37 +316,105 @@ export class TaskbarAppearanceController {
         };
     }
 
+    _indicatorIconSpan(item, glass) {
+        const iconSize = this._getIconSize();
+        const labelWidth = this.labelWidthForButton(
+            item._taskbarWindow,
+            item._taskbarIsCombinedApp,
+            item._taskbarLabel
+        );
+        const hasLabelWidth = labelWidth > 0;
+        const buttonContent = item._taskbarButtonContent;
+        const spacing = hasLabelWidth
+            ? buttonContent.mapped
+                ? buttonContent.get_theme_node().get_length('spacing')
+                : settingsScale(APP_LABEL_SPACING)
+            : 0;
+        const contentWidth = Math.min(
+            glass.width,
+            iconSize + (hasLabelWidth ? spacing + labelWidth : 0)
+        );
+        const contentStart = (glass.width - contentWidth) / 2 +
+            buttonContent.translation_x;
+        const rtl = buttonContent.get_text_direction() ===
+            Clutter.TextDirection.RTL;
+        const iconStart = rtl
+            ? contentStart + contentWidth - iconSize
+            : contentStart;
+        const iconCenter = glass.x + iconStart + iconSize / 2;
+        const leftSpace = Math.max(0, iconCenter - glass.x);
+        const rightSpace = Math.max(0, glass.x + glass.width - iconCenter);
+        const length = Math.max(
+            1,
+            Math.min(
+                glass.width,
+                taskbarIconButtonWidth(iconSize),
+                Math.floor(Math.min(leftSpace, rightSpace) * 2)
+            )
+        );
+        const start = Math.max(
+            glass.x,
+            Math.min(
+                Math.round(iconCenter - length / 2),
+                glass.x + glass.width - length
+            )
+        );
+        return {start, length};
+    }
+
     updateIndicatorGeometry(item, animate = false, rect = null) {
         const glass = rect ?? this.glassRect(item);
         const position = this.indicatorPosition();
         const style = this.indicatorStyle();
         const horizontal = runningIndicatorPositionIsHorizontal(position);
         const glassLength = horizontal ? glass.width : glass.height;
+        const windows10Theme = this._settings.get_boolean(
+            'windows-10-theme-enabled'
+        );
+        const fillsLength = runningIndicatorFillsLength(style);
+        const anchorToIcon = horizontal &&
+            !panelIsVertical(this._settings) &&
+            !fillsLength &&
+            !windows10Theme &&
+            item._taskbarLabel.visible;
+        const span = anchorToIcon
+            ? this._indicatorIconSpan(item, glass)
+            : {
+                start: horizontal ? glass.x : glass.y,
+                length: glassLength,
+            };
         const thickness = Math.min(
             this.indicatorThickness(),
             horizontal ? glass.height : glass.width
         );
         let inset = 0;
-        if (this._settings.get_boolean('windows-10-theme-enabled')) {
+        if (windows10Theme) {
             inset = item._taskbarFocused
                 ? 0
                 : windows10IndicatorInset(glassLength);
-        } else if (runningIndicatorFillsLength(style) &&
+        } else if (fillsLength &&
             !this._settings.get_boolean('running-indicator-full-length')) {
             inset = Math.round(
                 glassLength * (1 - RUNNING_INDICATOR_LENGTH_RATIO) / 2
             );
         }
-        const length = Math.max(1, glassLength - inset * 2);
+        const length = Math.max(1, span.length - inset * 2);
+        const x = position === 'right'
+            ? glass.x + glass.width - thickness
+            : horizontal
+                ? span.start + inset
+                : glass.x;
+        const y = position === 'bottom'
+            ? glass.y + glass.height - thickness
+            : horizontal
+                ? glass.y
+                : span.start + inset;
         item._taskbarIndicator.update({
-            x: position === 'right'
-                ? glass.x + glass.width - thickness
-                : glass.x + (horizontal ? inset : 0),
-            y: position === 'bottom'
-                ? glass.y + glass.height - thickness
-                : glass.y + (horizontal ? 0 : inset),
+            x,
+            y,
             length,
-            inset,
+            glassStart: horizontal ? glass.x - x : glass.y - y,
+            glassLength,
             cross: horizontal ? glass.height : glass.width,
             thickness,
             position,
@@ -530,7 +598,7 @@ export class TaskbarAppearanceController {
             ? this.labelWidthForButton(window, isCombined, label)
             : labelWidth;
         const width = labelShown && actualLabelWidth > 0
-            ? iconWidth + APP_LABEL_SPACING + actualLabelWidth
+            ? iconWidth + settingsScale(APP_LABEL_SPACING) + actualLabelWidth
             : iconWidth;
         if (panelIsVertical(this._settings))
             return width;
@@ -551,8 +619,10 @@ export class TaskbarAppearanceController {
                 WINDOWS_XP_TASKBUTTON_ICON_SPACING -
                 WINDOWS_XP_TASKBUTTON_HORIZONTAL_PADDING * 2;
         }
-        if (!label || this._settings.get_boolean('group-apps-use-fixed-width'))
+        if (!label || !label.get_stage() ||
+            this._settings.get_boolean('group-apps-use-fixed-width')) {
             return this._getAppLabelWidth();
+        }
 
         return Math.min(
             label.get_preferred_width(-1)[1],
@@ -685,7 +755,11 @@ export class TaskbarAppearanceController {
                 `font-weight: ${this._settings.get_string(
                     'group-apps-label-font-weight'
                 )};` +
-                (fixedWidth ? '' : `max-width: ${maxLabelWidth}px;`)
+                (fixedWidth
+                    ? ''
+                    : `max-width: ${this._settings.get_int(
+                        'group-apps-label-max-width'
+                    )}px;`)
             );
             item._taskbarLabel.set_width(fixedWidth ? maxLabelWidth : -1);
             item._taskbarLabel.clutter_text.natural_width = fixedWidth
