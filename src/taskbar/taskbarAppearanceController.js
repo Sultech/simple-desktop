@@ -413,7 +413,6 @@ export class TaskbarAppearanceController {
             x,
             y,
             length,
-            inset,
             glassStart: horizontal ? glass.x - x : glass.y - y,
             glassLength,
             cross: horizontal ? glass.height : glass.width,
