@@ -20,7 +20,7 @@ import {HOVER_ACTION} from '../shared/interactionActions.js';
 import {dynamicTaskbarEnabled} from '../shared/panelModeSettings.js';
 import {panelUsesLightTheme} from '../themeUtils.js';
 import {getScrollDelta, PanelScrollDirection, pointerButtonIsPressed} from '../inputUtils.js';
-import {sortWindowsByRecentUse, windowsForTaskbarItem} from './taskbarItemWindows.js';
+import {sortWindowsByCreation, windowsForTaskbarItem} from './taskbarItemWindows.js';
 import {WindowPeekController} from './windowPeekController.js';
 import {TaskbarTooltipController} from './taskbarTooltipController.js';
 
@@ -394,7 +394,7 @@ export class WindowPreviewController {
             this.hide();
             return;
         }
-        const windows = sortWindowsByRecentUse(this._windowsForItem(item));
+        const windows = sortWindowsByCreation(this._windowsForItem(item));
         if (windows.length === 0)
             return;
 
@@ -714,7 +714,7 @@ export class WindowPreviewController {
     _refresh(item) {
         const button = item._taskbarButton;
         const previewBox = button._taskbarPreviewBox;
-        const windows = sortWindowsByRecentUse(this._windowsForItem(item));
+        const windows = sortWindowsByCreation(this._windowsForItem(item));
         if (!previewBox || windows.length === 0) {
             this.hide(true);
             return;

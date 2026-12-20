@@ -12,6 +12,10 @@ export function sortWindowsByRecentUse(windows) {
     return windows.sort((a, b) => b.get_user_time() - a.get_user_time());
 }
 
+export function sortWindowsByCreation(windows) {
+    return windows.sort((a, b) => a.get_stable_sequence() - b.get_stable_sequence());
+}
+
 export function windowsForTaskbarItem(item, interestingWindows) {
     if (item._taskbarIsLauncher)
         return [];
