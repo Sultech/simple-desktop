@@ -73,6 +73,7 @@ import {panelIsVertical} from '../shared/panelPositionUtils.js';
 import {dispatchItemButtonPress} from '../inputUtils.js';
 import {setStylePseudoClass} from '../shared/styleUtils.js';
 import {TaskbarDragHoverActivator} from './taskbarDragHoverActivator.js';
+import {REFLOW_ANIMATION_TIME} from './reflowAnimation.js';
 
 const STARTUP_SETTLE_DELAY = 750;
 const MINIMIZED_PREVIEW_RESTORE_EXIT_TIME = 360;
@@ -846,11 +847,16 @@ export class TaskbarController {
         }
     }
 
+    _prepareItemPositionAnimations() {
+        if (!St.Settings.get().enable_animations || this.isDragging)
+            return;
+
+        for (const item of this.getOrderedItems())
+            item.preparePositionAnimation();
+    }
+
     setIconSize(iconSize) {
-        if (St.Settings.get().enable_animations && !this.isDragging) {
-            for (const item of this.getOrderedItems())
-                item.preparePositionAnimation();
-        }
+        this._prepareItemPositionAnimations();
         this._iconSize = iconSize;
         for (const item of this._appButtons.values()) {
             this._iconHoverAnimationController.syncIconResolution(item);
@@ -1603,9 +1609,8 @@ export class TaskbarController {
     }
 
     _handOverPinnedItems(entries, wantedKeys) {
-        if (this._showAppLabels())
-            return;
-
+        const showLabels = this._showAppLabels();
+        let positionsPrepared = false;
         for (const entry of entries) {
             if (!entry.isPinnedPrimary || entry.isLauncher ||
                 entry.isCombined || this._appButtons.has(entry.key))
@@ -1620,16 +1625,36 @@ export class TaskbarController {
                     Boolean(item._taskbarWindow) === Boolean(entry.window))
                     continue;
 
+                if (showLabels && !positionsPrepared) {
+                    this._prepareItemPositionAnimations();
+                    positionsPrepared = true;
+                }
                 this._getPreviews().removeItem(item);
                 this._destroyAppMenu(item._taskbarButton);
                 this._appButtons.delete(key);
                 this._appButtons.set(entry.key, item);
                 this._appItemFactory.bindWindow(item, entry.window);
                 this._syncItemLabel(item);
+                if (showLabels && entry.window)
+                    this._fadeInLabel(item);
                 this._updateGlassGeometry(item);
                 break;
             }
         }
+    }
+
+    _fadeInLabel(item) {
+        if (!St.Settings.get().enable_animations)
+            return;
+
+        const label = item._taskbarLabel;
+        label.remove_transition('opacity');
+        label.opacity = 0;
+        label.ease({
+            opacity: 255,
+            duration: REFLOW_ANIMATION_TIME,
+            mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+        });
     }
 
     _isPinnedPlaceholder(window, isLauncher, isPinnedPrimary) {
