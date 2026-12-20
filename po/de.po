@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simple-taskbar 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 01:01+0000\n"
+"POT-Creation-Date: 2026-12-20 00:42+0000\n"
 "PO-Revision-Date: 2026-08-08 06:04+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: German\n"
@@ -842,7 +842,7 @@ msgid "Show running applications only in the Dock for their monitor"
 msgstr "Laufende Anwendungen im Dock nur auf dem jeweiligen Monitor anzeigen"
 
 #: src/prefs/applicationIconsGroup.js:459
-#: src/prefs/highlightSettingsGroup.js:52 src/prefs/panelItemOptionRows.js:148
+#: src/prefs/highlightSettingsGroup.js:52 src/prefs/panelItemOptionRows.js:161
 msgid "Needs the Full Width shape"
 msgstr "Erfordert die Form „Volle Breite“"
 
@@ -2398,7 +2398,7 @@ msgstr "Mittlerer Bereich"
 msgid "Bottom Box"
 msgstr "Unterer Bereich"
 
-#: src/prefs/panelItemsPage.js:625 src/prefs/panelItemOptionRows.js:156
+#: src/prefs/panelItemsPage.js:625 src/prefs/panelItemOptionRows.js:169
 msgid "Needs the top or bottom position"
 msgstr "Erfordert die Position oben oder unten"
 
@@ -2479,64 +2479,72 @@ msgstr "JJJJ/MM/TT"
 msgid "Order of the day, month and year in the Windows-style clock"
 msgstr "Reihenfolge von Tag, Monat und Jahr in der Uhr im Windows-Stil"
 
-#: src/prefs/panelItemOptionRows.js:77
+#: src/prefs/panelItemOptionRows.js:66
+msgid "Date Separator"
+msgstr "Datumstrennzeichen"
+
+#: src/prefs/panelItemOptionRows.js:73
+msgid "Character between the day, month and year in the Windows-style clock"
+msgstr "Zeichen zwischen Tag, Monat und Jahr in der Uhr im Windows-Stil"
+
+#: src/prefs/panelItemOptionRows.js:90
 msgid "Label Text"
 msgstr "Beschriftungstext"
 
-#: src/prefs/panelItemOptionRows.js:79
+#: src/prefs/panelItemOptionRows.js:92
 msgid "Application Name"
 msgstr "Anwendungsname"
 
-#: src/prefs/panelItemOptionRows.js:80
+#: src/prefs/panelItemOptionRows.js:93
 msgid "Window Title"
 msgstr "Fenstertitel"
 
-#: src/prefs/panelItemOptionRows.js:81
+#: src/prefs/panelItemOptionRows.js:94
 msgid "Application Name and Window Title"
 msgstr "Anwendungsname und Fenstertitel"
 
-#: src/prefs/panelItemOptionRows.js:84
+#: src/prefs/panelItemOptionRows.js:97
 msgid "Choose what the focused application shows"
 msgstr "Festlegen, was die fokussierte Anwendung anzeigt"
 
-#: src/prefs/panelItemOptionRows.js:88
+#: src/prefs/panelItemOptionRows.js:101
 msgid "Maximum Width"
 msgstr "Maximale Breite"
 
-#: src/prefs/panelItemOptionRows.js:94
+#: src/prefs/panelItemOptionRows.js:107
 msgid "Longer labels are shortened with an ellipsis"
 msgstr "Längere Beschriftungen werden mit Auslassungspunkten gekürzt"
 
-#: src/prefs/panelItemOptionRows.js:101
+#: src/prefs/panelItemOptionRows.js:114
 msgid "Cancel When a Window Is Restored"
 msgstr "Abbrechen, wenn ein Fenster wiederhergestellt wird"
 
-#: src/prefs/panelItemOptionRows.js:102
+#: src/prefs/panelItemOptionRows.js:115
 msgid "The next click hides visible windows instead of restoring the others"
 msgstr ""
 "Der nächste Klick blendet sichtbare Fenster aus, statt die anderen "
 "wiederherzustellen"
 
-#: src/prefs/panelItemOptionRows.js:107
+#: src/prefs/panelItemOptionRows.js:120
 msgid "Button Width"
 msgstr "Schaltflächenbreite"
 
-#: src/prefs/panelItemOptionRows.js:112
+#: src/prefs/panelItemOptionRows.js:125
 msgid "Width in pixels; height is used when the taskbar or Dock is vertical"
 msgstr ""
 "Breite in Pixeln; bei vertikaler Taskleiste oder vertikalem Dock wird die "
 "Höhe verwendet"
 
-#: src/prefs/panelItemOptionRows.js:113
+#: src/prefs/panelItemOptionRows.js:126
 msgid "Width in pixels; height is used when the panel or Dock is vertical"
 msgstr ""
 "Breite in Pixeln; bei vertikalem Panel oder Dock wird die Höhe verwendet"
 
-#: src/prefs/panelItemOptionRows.js:118
+#: src/prefs/panelItemOptionRows.js:131
 msgid "Invisible Button"
 msgstr "Unsichtbare Schaltfläche"
 
-#: src/prefs/panelItemOptionRows.js:119
+#: src/prefs/panelItemOptionRows.js:132
 msgid ""
 "Leave the button undrawn while it stays clickable and still highlights on "
 "hover"
@@ -2544,36 +2552,36 @@ msgstr ""
 "Die Schaltfläche nicht zeichnen, während sie anklickbar bleibt und beim "
 "Zeigen weiterhin hervorgehoben wird"
 
-#: src/prefs/panelItemOptionRows.js:124
+#: src/prefs/panelItemOptionRows.js:137
 msgid "Custom Separator Color"
 msgstr "Benutzerdefinierte Trennlinienfarbe"
 
-#: src/prefs/panelItemOptionRows.js:125
+#: src/prefs/panelItemOptionRows.js:138
 msgid "Use a chosen color for the Show Desktop separator"
 msgstr ""
 "Eine ausgewählte Farbe für die Trennlinie von »Desktop anzeigen« verwenden"
 
-#: src/prefs/panelItemOptionRows.js:130
+#: src/prefs/panelItemOptionRows.js:143
 msgid "Separator Color"
 msgstr "Trennlinienfarbe"
 
-#: src/prefs/panelItemOptionRows.js:145
+#: src/prefs/panelItemOptionRows.js:158
 msgid "Not used with the Fit to Contents shape"
 msgstr "Bei der Form „An Inhalt anpassen“ nicht verwendet"
 
-#: src/prefs/panelItemOptionRows.js:147 src/prefs/panelItemOptionRows.js:161
+#: src/prefs/panelItemOptionRows.js:160 src/prefs/panelItemOptionRows.js:174
 msgid "Needs Location set to Panel"
 msgstr "Erfordert die Platzierung „Panel“"
 
-#: src/prefs/panelItemOptionRows.js:157
+#: src/prefs/panelItemOptionRows.js:170
 msgid "Needs Show Running Windows"
 msgstr "Erfordert „Laufende Fenster anzeigen“"
 
-#: src/prefs/panelItemOptionRows.js:166 src/prefs/startMenuPage.js:93
+#: src/prefs/panelItemOptionRows.js:179 src/prefs/startMenuPage.js:93
 msgid "Follow Application Alignment"
 msgstr "Anwendungsausrichtung folgen"
 
-#: src/prefs/panelItemOptionRows.js:167
+#: src/prefs/panelItemOptionRows.js:180
 msgid ""
 "Move the Start button with the application icons; turn off to choose its "
 "position"
@@ -2581,11 +2589,11 @@ msgstr ""
 "Die Start-Schaltfläche mit den Anwendungssymbolen verschieben; ausschalten, "
 "um ihre Position zu wählen"
 
-#: src/prefs/panelItemOptionRows.js:172 src/prefs/startMenuPreview.js:294
+#: src/prefs/panelItemOptionRows.js:185 src/prefs/startMenuPreview.js:294
 msgid "Eleven Start Menu"
 msgstr "Eleven-Startmenü"
 
-#: src/prefs/panelItemOptionRows.js:173
+#: src/prefs/panelItemOptionRows.js:186
 msgid "Replace the GNOME app grid with an Eleven-style menu"
 msgstr "Ersetzt das GNOME-App-Raster durch ein Menü im Eleven-Stil"
 
@@ -4117,7 +4125,7 @@ msgstr "Öffnen"
 
 #: src/locations/minimizedWindowLocation.js:106
 #: src/locations/minimizedWindowLocation.js:114
-#: src/taskbar/windowPreviewController.js:718
+#: src/taskbar/windowPreviewController.js:768
 #: src/windowSwitching/gridAltTabPopup.js:221
 #: src/windowSwitching/gridAltTabPopup.js:306
 msgid "Untitled Window"
@@ -4210,7 +4218,7 @@ msgstr "Taskleisten-Einstellungen"
 msgid "Tray icons"
 msgstr "Tray-Symbole"
 
-#: src/taskbar/windowPreviewController.js:780
+#: src/taskbar/windowPreviewController.js:830
 msgid "Close Window"
 msgstr "Fenster schließen"
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simple-taskbar 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 01:01+0000\n"
+"POT-Creation-Date: 2026-12-20 00:42+0000\n"
 "PO-Revision-Date: 2026-07-20 09:00+0300\n"
 "Last-Translator: NaumovSN\n"
 "Language-Team: Russian\n"
@@ -830,7 +830,7 @@ msgstr ""
 "Показывать запущенные приложения в Dock только на соответствующем мониторе"
 
 #: src/prefs/applicationIconsGroup.js:459
-#: src/prefs/highlightSettingsGroup.js:52 src/prefs/panelItemOptionRows.js:148
+#: src/prefs/highlightSettingsGroup.js:52 src/prefs/panelItemOptionRows.js:161
 msgid "Needs the Full Width shape"
 msgstr "Требуется форма «Во всю ширину»"
 
@@ -2343,7 +2343,7 @@ msgstr "Центральная область"
 msgid "Bottom Box"
 msgstr "Нижняя область"
 
-#: src/prefs/panelItemsPage.js:625 src/prefs/panelItemOptionRows.js:156
+#: src/prefs/panelItemsPage.js:625 src/prefs/panelItemOptionRows.js:169
 msgid "Needs the top or bottom position"
 msgstr "Требуется положение вверху или внизу"
 
@@ -2424,62 +2424,70 @@ msgstr "ГГГГ/ММ/ДД"
 msgid "Order of the day, month and year in the Windows-style clock"
 msgstr "Порядок дня, месяца и года в часах в стиле Windows"
 
-#: src/prefs/panelItemOptionRows.js:77
+#: src/prefs/panelItemOptionRows.js:66
+msgid "Date Separator"
+msgstr "Разделитель даты"
+
+#: src/prefs/panelItemOptionRows.js:73
+msgid "Character between the day, month and year in the Windows-style clock"
+msgstr "Символ между днём, месяцем и годом в часах в стиле Windows"
+
+#: src/prefs/panelItemOptionRows.js:90
 msgid "Label Text"
 msgstr "Текст подписи"
 
-#: src/prefs/panelItemOptionRows.js:79
+#: src/prefs/panelItemOptionRows.js:92
 msgid "Application Name"
 msgstr "Название приложения"
 
-#: src/prefs/panelItemOptionRows.js:80
+#: src/prefs/panelItemOptionRows.js:93
 msgid "Window Title"
 msgstr "Заголовок окна"
 
-#: src/prefs/panelItemOptionRows.js:81
+#: src/prefs/panelItemOptionRows.js:94
 msgid "Application Name and Window Title"
 msgstr "Название приложения и заголовок окна"
 
-#: src/prefs/panelItemOptionRows.js:84
+#: src/prefs/panelItemOptionRows.js:97
 msgid "Choose what the focused application shows"
 msgstr "Выберите, что показывает активное приложение"
 
-#: src/prefs/panelItemOptionRows.js:88
+#: src/prefs/panelItemOptionRows.js:101
 msgid "Maximum Width"
 msgstr "Максимальная ширина"
 
-#: src/prefs/panelItemOptionRows.js:94
+#: src/prefs/panelItemOptionRows.js:107
 msgid "Longer labels are shortened with an ellipsis"
 msgstr "Более длинные подписи сокращаются многоточием"
 
-#: src/prefs/panelItemOptionRows.js:101
+#: src/prefs/panelItemOptionRows.js:114
 msgid "Cancel When a Window Is Restored"
 msgstr "Отменять при восстановлении окна"
 
-#: src/prefs/panelItemOptionRows.js:102
+#: src/prefs/panelItemOptionRows.js:115
 msgid "The next click hides visible windows instead of restoring the others"
 msgstr "Следующий щелчок скрывает видимые окна, а не восстанавливает остальные"
 
-#: src/prefs/panelItemOptionRows.js:107
+#: src/prefs/panelItemOptionRows.js:120
 msgid "Button Width"
 msgstr "Ширина кнопки"
 
-#: src/prefs/panelItemOptionRows.js:112
+#: src/prefs/panelItemOptionRows.js:125
 msgid "Width in pixels; height is used when the taskbar or Dock is vertical"
 msgstr ""
 "Ширина в пикселях; для вертикальной панели задач или док-панели используется "
 "высота"
 
-#: src/prefs/panelItemOptionRows.js:113
+#: src/prefs/panelItemOptionRows.js:126
 msgid "Width in pixels; height is used when the panel or Dock is vertical"
 msgstr ""
 "Ширина в пикселях; при вертикальной панели или Dock используется высота"
 
-#: src/prefs/panelItemOptionRows.js:118
+#: src/prefs/panelItemOptionRows.js:131
 msgid "Invisible Button"
 msgstr "Невидимая кнопка"
 
-#: src/prefs/panelItemOptionRows.js:119
+#: src/prefs/panelItemOptionRows.js:132
 msgid ""
 "Leave the button undrawn while it stays clickable and still highlights on "
 "hover"
@@ -2487,35 +2495,35 @@ msgstr ""
 "Не отрисовывать кнопку, оставляя её доступной для нажатия и по-прежнему "
 "подсвечиваемой при наведении"
 
-#: src/prefs/panelItemOptionRows.js:124
+#: src/prefs/panelItemOptionRows.js:137
 msgid "Custom Separator Color"
 msgstr "Пользовательский цвет разделителя"
 
-#: src/prefs/panelItemOptionRows.js:125
+#: src/prefs/panelItemOptionRows.js:138
 msgid "Use a chosen color for the Show Desktop separator"
 msgstr "Использовать выбранный цвет для разделителя «Показать рабочий стол»"
 
-#: src/prefs/panelItemOptionRows.js:130
+#: src/prefs/panelItemOptionRows.js:143
 msgid "Separator Color"
 msgstr "Цвет разделителя"
 
-#: src/prefs/panelItemOptionRows.js:145
+#: src/prefs/panelItemOptionRows.js:158
 msgid "Not used with the Fit to Contents shape"
 msgstr "Не используется с формой «По содержимому»"
 
-#: src/prefs/panelItemOptionRows.js:147 src/prefs/panelItemOptionRows.js:161
+#: src/prefs/panelItemOptionRows.js:160 src/prefs/panelItemOptionRows.js:174
 msgid "Needs Location set to Panel"
 msgstr "Требуется расположение «Панель»"
 
-#: src/prefs/panelItemOptionRows.js:157
+#: src/prefs/panelItemOptionRows.js:170
 msgid "Needs Show Running Windows"
 msgstr "Требуется «Показывать запущенные окна»"
 
-#: src/prefs/panelItemOptionRows.js:166 src/prefs/startMenuPage.js:93
+#: src/prefs/panelItemOptionRows.js:179 src/prefs/startMenuPage.js:93
 msgid "Follow Application Alignment"
 msgstr "Следовать выравниванию приложений"
 
-#: src/prefs/panelItemOptionRows.js:167
+#: src/prefs/panelItemOptionRows.js:180
 msgid ""
 "Move the Start button with the application icons; turn off to choose its "
 "position"
@@ -2523,11 +2531,11 @@ msgstr ""
 "Перемещать кнопку «Пуск» вместе со значками приложений; выключите, чтобы "
 "выбрать её положение"
 
-#: src/prefs/panelItemOptionRows.js:172 src/prefs/startMenuPreview.js:294
+#: src/prefs/panelItemOptionRows.js:185 src/prefs/startMenuPreview.js:294
 msgid "Eleven Start Menu"
 msgstr "Меню «Пуск» Eleven"
 
-#: src/prefs/panelItemOptionRows.js:173
+#: src/prefs/panelItemOptionRows.js:186
 msgid "Replace the GNOME app grid with an Eleven-style menu"
 msgstr "Заменить сетку приложений GNOME меню Eleven-style"
 
@@ -4030,7 +4038,7 @@ msgstr "Открыть"
 
 #: src/locations/minimizedWindowLocation.js:106
 #: src/locations/minimizedWindowLocation.js:114
-#: src/taskbar/windowPreviewController.js:718
+#: src/taskbar/windowPreviewController.js:768
 #: src/windowSwitching/gridAltTabPopup.js:221
 #: src/windowSwitching/gridAltTabPopup.js:306
 msgid "Untitled Window"
@@ -4123,7 +4131,7 @@ msgstr "Настройки панели задач"
 msgid "Tray icons"
 msgstr "Значки области уведомлений"
 
-#: src/taskbar/windowPreviewController.js:780
+#: src/taskbar/windowPreviewController.js:830
 msgid "Close Window"
 msgstr "Закрыть окно"
 

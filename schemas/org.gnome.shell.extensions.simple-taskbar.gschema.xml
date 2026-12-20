@@ -1155,6 +1155,15 @@
       <default>'day-month-year'</default>
       <summary>Date order in the Windows-style clock</summary>
     </key>
+    <key name="clock-date-separator" type="s">
+      <choices>
+        <choice value="slash"/>
+        <choice value="dot"/>
+        <choice value="dash"/>
+      </choices>
+      <default>'slash'</default>
+      <summary>Date separator in the Windows-style clock</summary>
+    </key>
     <key name="windows-start-menu-enabled" type="b">
       <default>true</default>
       <summary>Replace the GNOME applications view with an Eleven-style Start Menu</summary>

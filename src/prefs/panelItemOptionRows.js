@@ -61,14 +61,27 @@ export function addClockOptionRows(rows, settings, connectSettings) {
     }, connectSettings);
     dateOrderRow.tooltip_text = _('Order of the day, month and year in the Windows-style clock');
     addIcon(dateOrderRow, 'x-office-calendar-symbolic');
-    const syncDateOrder = () => {
-        dateOrderRow.visible = settings.get_string(clockStyleKey(settings)) === 'windows' &&
+    const dateSeparatorRow = addToggleChoiceRow(rows, settings, {
+        key: 'clock-date-separator',
+        title: _('Date Separator'),
+        choices: [
+            {value: 'slash', label: '/'},
+            {value: 'dot', label: '.'},
+            {value: 'dash', label: '-'},
+        ],
+    }, connectSettings);
+    dateSeparatorRow.tooltip_text = _('Character between the day, month and year in the Windows-style clock');
+    addIcon(dateSeparatorRow, 'x-office-calendar-symbolic');
+    const syncDateRows = () => {
+        const visible = settings.get_string(clockStyleKey(settings)) === 'windows' &&
             desktopSettings.get_boolean('clock-show-date');
+        dateOrderRow.visible = visible;
+        dateSeparatorRow.visible = visible;
     };
     for (const key of ['clock-style', 'default-panel-clock-style', 'default-gnome-panel'])
-        connectSettings(settings, `changed::${key}`, syncDateOrder);
-    connectSettings(desktopSettings, 'changed::clock-show-date', syncDateOrder);
-    syncDateOrder();
+        connectSettings(settings, `changed::${key}`, syncDateRows);
+    connectSettings(desktopSettings, 'changed::clock-show-date', syncDateRows);
+    syncDateRows();
 }
 
 export function addFocusedAppOptionRows(rows, settings, connectSettings) {

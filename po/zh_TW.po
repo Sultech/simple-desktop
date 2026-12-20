@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simple-taskbar 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 01:01+0000\n"
+"POT-Creation-Date: 2026-12-20 00:42+0000\n"
 "PO-Revision-Date: 2026-12-08 22:00+0000\n"
 "Last-Translator: sultech\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -816,7 +816,7 @@ msgid "Show running applications only in the Dock for their monitor"
 msgstr "僅在應用所在的顯示器 Dock 中顯示正在執行的應用"
 
 #: src/prefs/applicationIconsGroup.js:459
-#: src/prefs/highlightSettingsGroup.js:52 src/prefs/panelItemOptionRows.js:148
+#: src/prefs/highlightSettingsGroup.js:52 src/prefs/panelItemOptionRows.js:161
 msgid "Needs the Full Width shape"
 msgstr "需要“全寬”形狀"
 
@@ -2277,7 +2277,7 @@ msgstr "中間框"
 msgid "Bottom Box"
 msgstr "底部框"
 
-#: src/prefs/panelItemsPage.js:625 src/prefs/panelItemOptionRows.js:156
+#: src/prefs/panelItemsPage.js:625 src/prefs/panelItemOptionRows.js:169
 msgid "Needs the top or bottom position"
 msgstr "需要頂部或底部位置"
 
@@ -2355,103 +2355,111 @@ msgstr "年/月/日"
 msgid "Order of the day, month and year in the Windows-style clock"
 msgstr "Windows 樣式時鐘中日、月、年的排列順序"
 
-#: src/prefs/panelItemOptionRows.js:77
+#: src/prefs/panelItemOptionRows.js:66
+msgid "Date Separator"
+msgstr "日期分隔符號"
+
+#: src/prefs/panelItemOptionRows.js:73
+msgid "Character between the day, month and year in the Windows-style clock"
+msgstr "Windows 風格時鐘中日、月、年之間的字元"
+
+#: src/prefs/panelItemOptionRows.js:90
 msgid "Label Text"
 msgstr "標籤文字"
 
-#: src/prefs/panelItemOptionRows.js:79
+#: src/prefs/panelItemOptionRows.js:92
 msgid "Application Name"
 msgstr "應用程式名稱"
 
-#: src/prefs/panelItemOptionRows.js:80
+#: src/prefs/panelItemOptionRows.js:93
 msgid "Window Title"
 msgstr "視窗標題"
 
-#: src/prefs/panelItemOptionRows.js:81
+#: src/prefs/panelItemOptionRows.js:94
 msgid "Application Name and Window Title"
 msgstr "應用程式名稱和視窗標題"
 
-#: src/prefs/panelItemOptionRows.js:84
+#: src/prefs/panelItemOptionRows.js:97
 msgid "Choose what the focused application shows"
 msgstr "選擇焦點應用顯示的內容"
 
-#: src/prefs/panelItemOptionRows.js:88
+#: src/prefs/panelItemOptionRows.js:101
 msgid "Maximum Width"
 msgstr "最大寬度"
 
-#: src/prefs/panelItemOptionRows.js:94
+#: src/prefs/panelItemOptionRows.js:107
 msgid "Longer labels are shortened with an ellipsis"
 msgstr "較長的標籤將以省略號縮短"
 
-#: src/prefs/panelItemOptionRows.js:101
+#: src/prefs/panelItemOptionRows.js:114
 msgid "Cancel When a Window Is Restored"
 msgstr "恢復視窗時取消"
 
-#: src/prefs/panelItemOptionRows.js:102
+#: src/prefs/panelItemOptionRows.js:115
 msgid "The next click hides visible windows instead of restoring the others"
 msgstr "下一次點選將隱藏可見視窗，而不是恢復其他視窗"
 
-#: src/prefs/panelItemOptionRows.js:107
+#: src/prefs/panelItemOptionRows.js:120
 msgid "Button Width"
 msgstr "按鈕寬度"
 
-#: src/prefs/panelItemOptionRows.js:112
+#: src/prefs/panelItemOptionRows.js:125
 msgid "Width in pixels; height is used when the taskbar or Dock is vertical"
 msgstr "寬度（像素）；工作列或 Dock 垂直時使用高度"
 
-#: src/prefs/panelItemOptionRows.js:113
+#: src/prefs/panelItemOptionRows.js:126
 msgid "Width in pixels; height is used when the panel or Dock is vertical"
 msgstr "寬度（像素）；當面板或 Dock 垂直時使用高度"
 
-#: src/prefs/panelItemOptionRows.js:118
+#: src/prefs/panelItemOptionRows.js:131
 msgid "Invisible Button"
 msgstr "隱形按鈕"
 
-#: src/prefs/panelItemOptionRows.js:119
+#: src/prefs/panelItemOptionRows.js:132
 msgid ""
 "Leave the button undrawn while it stays clickable and still highlights on "
 "hover"
 msgstr "不繪製按鈕，但仍可點選，並且在懸停時依然醒目提示"
 
-#: src/prefs/panelItemOptionRows.js:124
+#: src/prefs/panelItemOptionRows.js:137
 msgid "Custom Separator Color"
 msgstr "自訂分隔線顏色"
 
-#: src/prefs/panelItemOptionRows.js:125
+#: src/prefs/panelItemOptionRows.js:138
 msgid "Use a chosen color for the Show Desktop separator"
 msgstr "為顯示桌面分隔線使用所選顏色"
 
-#: src/prefs/panelItemOptionRows.js:130
+#: src/prefs/panelItemOptionRows.js:143
 msgid "Separator Color"
 msgstr "分隔線顏色"
 
-#: src/prefs/panelItemOptionRows.js:145
+#: src/prefs/panelItemOptionRows.js:158
 msgid "Not used with the Fit to Contents shape"
 msgstr "“適應內容”形狀下不使用"
 
-#: src/prefs/panelItemOptionRows.js:147 src/prefs/panelItemOptionRows.js:161
+#: src/prefs/panelItemOptionRows.js:160 src/prefs/panelItemOptionRows.js:174
 msgid "Needs Location set to Panel"
 msgstr "需要將位置設為“面板”"
 
-#: src/prefs/panelItemOptionRows.js:157
+#: src/prefs/panelItemOptionRows.js:170
 msgid "Needs Show Running Windows"
 msgstr "需要“顯示執行視窗”"
 
-#: src/prefs/panelItemOptionRows.js:166 src/prefs/startMenuPage.js:93
+#: src/prefs/panelItemOptionRows.js:179 src/prefs/startMenuPage.js:93
 msgid "Follow Application Alignment"
 msgstr "跟隨應用對齊方式"
 
-#: src/prefs/panelItemOptionRows.js:167
+#: src/prefs/panelItemOptionRows.js:180
 msgid ""
 "Move the Start button with the application icons; turn off to choose its "
 "position"
 msgstr "隨應用程式圖示移動開始按鈕；關閉後可選擇其位置"
 
-#: src/prefs/panelItemOptionRows.js:172 src/prefs/startMenuPreview.js:294
+#: src/prefs/panelItemOptionRows.js:185 src/prefs/startMenuPreview.js:294
 msgid "Eleven Start Menu"
 msgstr "Eleven 開始選單"
 
-#: src/prefs/panelItemOptionRows.js:173
+#: src/prefs/panelItemOptionRows.js:186
 msgid "Replace the GNOME app grid with an Eleven-style menu"
 msgstr "用 11 風格選單替換 GNOME 應用網格"
 
@@ -3893,7 +3901,7 @@ msgstr "開啟"
 
 #: src/locations/minimizedWindowLocation.js:106
 #: src/locations/minimizedWindowLocation.js:114
-#: src/taskbar/windowPreviewController.js:718
+#: src/taskbar/windowPreviewController.js:768
 #: src/windowSwitching/gridAltTabPopup.js:221
 #: src/windowSwitching/gridAltTabPopup.js:306
 msgid "Untitled Window"
@@ -3984,7 +3992,7 @@ msgstr "工作列設定"
 msgid "Tray icons"
 msgstr "托盤圖示"
 
-#: src/taskbar/windowPreviewController.js:780
+#: src/taskbar/windowPreviewController.js:830
 msgid "Close Window"
 msgstr "關閉視窗"
 

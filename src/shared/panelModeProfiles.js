@@ -167,6 +167,7 @@ const MODE_SETTING_KEYS = new Set([
     'clock-style',
     'default-panel-clock-style',
     'clock-date-order',
+    'clock-date-separator',
     'hot-edge-overview-enabled',
     'hot-edge-pressure-threshold',
     'hot-edge-animation-enabled',
