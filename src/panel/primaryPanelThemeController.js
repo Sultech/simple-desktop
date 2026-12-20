@@ -182,8 +182,6 @@ export class PrimaryPanelThemeController {
         const floating = taskbarGeometryEnabled(this._settings);
         const monitor = Main.layoutManager.primaryMonitor;
         const radius = floating ? floatingPanelCornerRadius(this._settings, monitor) : 0;
-        const baseStyle = (this._oldPanelStyle ?? '')
-            .replace(/border-radius\s*:[^;]+;?/g, '').replace(/^[\s;]+|[\s;]+$/g, '');
         if (floating)
             Main.panel.add_style_class_name('simple-taskbar-floating');
         else
@@ -198,7 +196,7 @@ export class PrimaryPanelThemeController {
             blurActive: !windowsXpThemeEnabled && panelBlurIsActive(Main.panel),
             floating,
             radius,
-            baseStyle,
+            baseStyle: this._oldPanelStyle,
         }));
     }
 
@@ -235,7 +233,7 @@ export class PrimaryPanelThemeController {
         Main.panel.remove_style_class_name(XP_PANEL_CLASS);
         Main.panel.remove_style_class_name(WINDOWS_10_PANEL_CLASS);
         Main.panel.remove_style_class_name(SUBTLE_SCREEN_INDICATORS_CLASS);
-        Main.panel.set_style(this._oldPanelStyle ?? '');
+        Main.panel.set_style(this._oldPanelStyle);
     }
 
     destroy() {
