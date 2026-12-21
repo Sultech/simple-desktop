@@ -1408,6 +1408,10 @@
       <default>true</default>
       <summary>Collect application tray icons behind a panel arrow</summary>
     </key>
+    <key name="tray-overflow-visible-icons" type="as">
+      <default>[]</default>
+      <summary>Tray icons kept on the panel instead of behind the arrow</summary>
+    </key>
     <child name="dock" schema="org.gnome.shell.extensions.simple-taskbar.dock"/>
     <child name="default-panel" schema="org.gnome.shell.extensions.simple-taskbar.default-panel"/>
   </schema>
