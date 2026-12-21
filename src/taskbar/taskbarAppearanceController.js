@@ -325,7 +325,7 @@ export class TaskbarAppearanceController {
             return {start: glassStart, length: glassLength};
 
         const labelWidth = this.labelWidthForButton(item._taskbarWindow, item._taskbarIsCombinedApp, item._taskbarLabel);
-        const labelShift = (settingsScale(APP_LABEL_SPACING) + labelWidth) / 2;
+        const labelShift = this._labelExtent(labelWidth) / 2;
         const rtl = item._taskbarButtonContent.get_text_direction() === Clutter.TextDirection.RTL;
         const iconCenter = glassStart + glassLength / 2 + (rtl ? labelShift : -labelShift);
         const length = this.buttonWidth(item._taskbarWindow, false, 0, item._taskbarIsCombinedApp);
@@ -552,7 +552,7 @@ export class TaskbarAppearanceController {
             ? this.labelWidthForButton(window, isCombined, label)
             : labelWidth;
         const width = labelShown && actualLabelWidth > 0
-            ? iconWidth + APP_LABEL_SPACING + actualLabelWidth
+            ? iconWidth + this._labelExtent(actualLabelWidth)
             : iconWidth;
         if (panelIsVertical(this._settings))
             return width;
@@ -571,6 +571,10 @@ export class TaskbarAppearanceController {
             return this._getAppLabelWidth();
 
         return Math.min(measureNaturalWidth(), this.labelMaxWidth());
+    }
+
+    _labelExtent(labelWidth) {
+        return settingsScale(APP_LABEL_SPACING) + labelWidth;
     }
 
     estimatedLabelWidth(window, app, referenceLabel) {
