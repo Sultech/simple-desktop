@@ -108,7 +108,7 @@ export function blurMyShellOverridesPanelBackground(panelSettings = blurMyShellP
 export function blurMyShellBackgroundOnProximity(panelSettings = blurMyShellPanelSettings()) {
     return blurMyShellHasKey(panelSettings, 'override-background-dynamically-mode') &&
         panelSettings.get_boolean('override-background-dynamically') &&
-        panelSettings.get_int('override-background-dynamically-mode') === 1;
+        panelSettings.get_int('override-background-dynamically-mode') !== 0;
 }
 
 export function blurMyShellPanelStyleIsTransparent(tintsWithPipelines) {
