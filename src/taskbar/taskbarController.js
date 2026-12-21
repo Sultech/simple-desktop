@@ -1738,6 +1738,9 @@ export class TaskbarController {
     }
 
     _entriesWidth(entries, showLabels) {
+        const referenceLabel = [...this._appButtons.values()]
+            .map(item => item._taskbarLabel)
+            .find(label => label.mapped);
         return taskbarEntriesLength(entries, {
             showLabels,
             showPinnedSeparator: this._settings.get_boolean('show-pinned-app-separator'),
@@ -1750,7 +1753,9 @@ export class TaskbarController {
                 const mainExtent = this._appearanceController.itemMainExtent(
                     entry.window,
                     entryShowLabels,
-                    this._appLabelWidth,
+                    item || !(entry.window || entry.isCombined)
+                        ? this._appLabelWidth
+                        : this._appearanceController.estimatedLabelWidth(entry.window, entry.app, referenceLabel),
                     entry.isCombined,
                     this._iconSize,
                     item ? item._taskbarLabel : null

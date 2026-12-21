@@ -38,6 +38,7 @@ import {
 } from '../shared/applicationAnimations.js';
 import {windows10IndicatorInset} from '../shared/windows10Theme.js';
 import {setStylePseudoClass} from '../shared/styleUtils.js';
+import {taskbarLabelText} from './taskbarItemWindows.js';
 
 const APP_LABEL_SPACING = 8;
 const WINDOWS_XP_BUTTON_Y = 3;
@@ -70,6 +71,7 @@ export class TaskbarAppearanceController {
         this._getPanelHeight = getPanelHeight;
         this._showAppLabels = showAppLabels;
         this._iconColors = new IconDominantColorCache();
+        this._labelMeasure = new Clutter.Text();
     }
 
     crossAxisParityOffset() {
@@ -544,6 +546,25 @@ export class TaskbarAppearanceController {
         );
     }
 
+    _cappedLabelWidth(measureNaturalWidth) {
+        if (this._settings.get_boolean('group-apps-use-fixed-width'))
+            return this._getAppLabelWidth();
+
+        return Math.min(measureNaturalWidth(), this.labelMaxWidth());
+    }
+
+    estimatedLabelWidth(window, app, referenceLabel) {
+        if (!referenceLabel)
+            return this._getAppLabelWidth();
+
+        return this._cappedLabelWidth(() => {
+            this._labelMeasure.font_description = referenceLabel.get_theme_node().get_font();
+            this._labelMeasure.attributes = referenceLabel.clutter_text.attributes;
+            this._labelMeasure.text = taskbarLabelText(window, app);
+            return this._labelMeasure.get_preferred_width(-1)[1];
+        });
+    }
+
     labelWidthForButton(window, isCombined = false, label = null) {
         if (this._settings.get_boolean('windows-xp-theme-enabled') &&
             (window || isCombined)) {
@@ -551,13 +572,10 @@ export class TaskbarAppearanceController {
                 WINDOWS_XP_TASKBUTTON_ICON_SPACING -
                 WINDOWS_XP_TASKBUTTON_HORIZONTAL_PADDING * 2;
         }
-        if (!label || this._settings.get_boolean('group-apps-use-fixed-width'))
+        if (!label)
             return this._getAppLabelWidth();
 
-        return Math.min(
-            label.get_preferred_width(-1)[1],
-            this.labelMaxWidth()
-        );
+        return this._cappedLabelWidth(() => label.get_preferred_width(-1)[1]);
     }
 
     buttonContentHeight(panelHeight = this.visualPanelHeight()) {
@@ -660,8 +678,7 @@ export class TaskbarAppearanceController {
 
     syncItemLabel(item) {
         const window = item._taskbarWindow;
-        const windowTitle = window ? window.get_title() : null;
-        const text = windowTitle || item._taskbarApp.get_name();
+        const text = taskbarLabelText(window, item._taskbarApp);
         const maxLabelWidth = this.labelMaxWidth();
         const fixedWidth = this._settings.get_boolean(
             'group-apps-use-fixed-width'
@@ -701,6 +718,8 @@ export class TaskbarAppearanceController {
     destroy() {
         this._iconColors.destroy();
         this._iconColors = null;
+        this._labelMeasure.destroy();
+        this._labelMeasure = null;
         this._getAppItems = null;
         this._showAppLabels = null;
         this._getPanelHeight = null;

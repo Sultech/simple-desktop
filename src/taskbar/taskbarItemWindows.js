@@ -8,6 +8,10 @@ export function taskbarFocusWindow() {
     return window;
 }
 
+export function taskbarLabelText(window, app) {
+    return (window ? window.get_title() : null) || app.get_name();
+}
+
 export function sortWindowsByRecentUse(windows) {
     return windows.sort((a, b) => b.get_user_time() - a.get_user_time());
 }
