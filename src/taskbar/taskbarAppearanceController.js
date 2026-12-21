@@ -726,7 +726,7 @@ export class TaskbarAppearanceController {
                 `font-weight: ${this._settings.get_string(
                     'group-apps-label-font-weight'
                 )};` +
-                (fixedWidth ? '' : `max-width: ${maxLabelWidth}px;`)
+                (fixedWidth ? '' : `max-width: ${this._settings.get_int('group-apps-label-max-width')}px;`)
             );
             item._taskbarLabel.set_width(fixedWidth ? maxLabelWidth : -1);
             item._taskbarLabel.clutter_text.natural_width = fixedWidth
