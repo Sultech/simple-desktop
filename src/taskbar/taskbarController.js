@@ -330,9 +330,14 @@ export class TaskbarController {
             syncLauncherIconPosition: item =>
                 this._syncLauncherIconPosition(item),
             updateItemGeometry: item => {
+                const previousWidth = item._taskbarButton.natural_width;
                 this._updateGlassGeometry(item);
-                if (this._showAppLabels())
-                    this._queueRedisplay();
+                if (!this._showAppLabels())
+                    return;
+
+                if (item._taskbarButton.natural_width !== previousWidth)
+                    this._prepareItemPositionAnimations();
+                this._queueRedisplay();
             },
         });
         this._iconHoverAnimationController =
