@@ -318,37 +318,57 @@ export class TaskbarAppearanceController {
         };
     }
 
+    _indicatorSpan(item, glass, horizontal, spansButton) {
+        const glassStart = horizontal ? glass.x : glass.y;
+        const glassLength = horizontal ? glass.width : glass.height;
+        if (!horizontal || spansButton || !item._taskbarLabel.visible)
+            return {start: glassStart, length: glassLength};
+
+        const labelWidth = this.labelWidthForButton(item._taskbarWindow, item._taskbarIsCombinedApp, item._taskbarLabel);
+        const labelShift = (settingsScale(APP_LABEL_SPACING) + labelWidth) / 2;
+        const rtl = item._taskbarButtonContent.get_text_direction() === Clutter.TextDirection.RTL;
+        const iconCenter = glassStart + glassLength / 2 + (rtl ? labelShift : -labelShift);
+        const length = this.buttonWidth(item._taskbarWindow, false, 0, item._taskbarIsCombinedApp);
+        return {start: Math.round(iconCenter - length / 2), length};
+    }
+
     updateIndicatorGeometry(item, animate = false, rect = null) {
         const glass = rect ?? this.glassRect(item);
         const position = this.indicatorPosition();
         const style = this.indicatorStyle();
         const horizontal = runningIndicatorPositionIsHorizontal(position);
-        const glassLength = horizontal ? glass.width : glass.height;
+        const windows10Theme = this._settings.get_boolean('windows-10-theme-enabled');
+        const fillsLength = runningIndicatorFillsLength(style);
+        const fullLength = this._settings.get_boolean('running-indicator-full-length');
+        const span = this._indicatorSpan(item, glass, horizontal, windows10Theme || (fillsLength && fullLength));
         const thickness = Math.min(
             this.indicatorThickness(),
             horizontal ? glass.height : glass.width
         );
         let inset = 0;
-        if (this._settings.get_boolean('windows-10-theme-enabled')) {
+        if (windows10Theme) {
             inset = item._taskbarFocused
                 ? 0
-                : windows10IndicatorInset(glassLength);
-        } else if (runningIndicatorFillsLength(style) &&
-            !this._settings.get_boolean('running-indicator-full-length')) {
+                : windows10IndicatorInset(span.length);
+        } else if (fillsLength && !fullLength) {
             inset = Math.round(
-                glassLength * (1 - RUNNING_INDICATOR_LENGTH_RATIO) / 2
+                span.length * (1 - RUNNING_INDICATOR_LENGTH_RATIO) / 2
             );
         }
-        const length = Math.max(1, glassLength - inset * 2);
+        const length = Math.max(1, span.length - inset * 2);
+        const start = span.start + inset;
+        let x = horizontal ? start : glass.x;
+        let y = horizontal ? glass.y : start;
+        if (position === 'right')
+            x = glass.x + glass.width - thickness;
+        else if (position === 'bottom')
+            y = glass.y + glass.height - thickness;
         item._taskbarIndicator.update({
-            x: position === 'right'
-                ? glass.x + glass.width - thickness
-                : glass.x + (horizontal ? inset : 0),
-            y: position === 'bottom'
-                ? glass.y + glass.height - thickness
-                : glass.y + (horizontal ? 0 : inset),
+            x,
+            y,
             length,
-            inset,
+            glassStart: horizontal ? glass.x - x : glass.y - y,
+            glassLength: horizontal ? glass.width : glass.height,
             cross: horizontal ? glass.height : glass.width,
             thickness,
             position,
