@@ -25,8 +25,6 @@ import {shellMenusUseLightTheme} from '../themeUtils.js';
 import {setStylePseudoClass} from '../shared/styleUtils.js';
 
 export const TRAY_OVERFLOW_ROLE = 'simple-taskbar-tray-overflow';
-const TRAY_ROLE_PREFIXES = ['appindicator-', 'ubuntu-appindicator-'];
-const TRAY_TYPE_NAMES = ['IndicatorStatusIcon', 'IndicatorTrayIcon'];
 const RESCAN_DELAY = 120;
 const GRID_MAX_COLUMNS = 5;
 const LIGHT_MENU_CLASS = 'simple-taskbar-tray-overflow-light';
@@ -388,8 +386,8 @@ export class TrayOverflowController {
         if (!this._settings.get_boolean('tray-overflow-enabled'))
             return;
 
-        for (const [role, indicator] of Object.entries(Main.panel.statusArea)) {
-            if (this._isTrayIndicator(role, indicator) &&
+        for (const indicator of Object.values(Main.panel.statusArea)) {
+            if (this._isTrayIndicator(indicator) &&
                 indicator.container === container) {
                 if (this._isKept(indicator))
                     break;
@@ -539,18 +537,15 @@ export class TrayOverflowController {
         return Clutter.EVENT_PROPAGATE;
     }
 
-    _isTrayIndicator(role, indicator) {
-        if (role === TRAY_OVERFLOW_ROLE)
+    _isTrayIndicator(indicator) {
+        switch (indicator.constructor.name) {
+        case 'IndicatorStatusIcon':
+            return Boolean(indicator.icon && indicator.icon._indicator);
+        case 'IndicatorTrayIcon':
+            return indicator.isReady();
+        default:
             return false;
-        const typeName = indicator.constructor.name;
-        if (typeName === 'IndicatorStatusIcon' &&
-            (!indicator.icon || !indicator.icon._indicator))
-            return false;
-        if (typeName === 'IndicatorTrayIcon' && !indicator.isReady())
-            return false;
-        if (TRAY_ROLE_PREFIXES.some(prefix => role.startsWith(prefix)))
-            return true;
-        return TRAY_TYPE_NAMES.includes(typeName);
+        }
     }
 
     _sync() {
@@ -580,7 +575,7 @@ export class TrayOverflowController {
         const indicatorsByContainer = new Map();
         for (const [role, indicator] of Object.entries(Main.panel.statusArea)) {
             if (!this._stashed.has(role) &&
-                this._isTrayIndicator(role, indicator))
+                this._isTrayIndicator(indicator))
                 indicatorsByContainer.set(indicator.container, [role, indicator]);
         }
 
@@ -848,7 +843,7 @@ export class TrayOverflowController {
     }
 
     _stash(role, indicator) {
-        if (!this._isTrayIndicator(role, indicator))
+        if (!this._isTrayIndicator(indicator))
             return;
 
         const container = indicator.container;
