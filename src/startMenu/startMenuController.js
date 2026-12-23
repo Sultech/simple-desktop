@@ -924,6 +924,7 @@ export class StartMenuController {
             reactive: true,
             can_focus: true,
             track_hover: true,
+            accessible_name: labelText,
             child: box,
         });
         let pointerActivated = false;
