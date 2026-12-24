@@ -77,8 +77,8 @@ function visibleWindowsOnMonitor(monitor) {
             windowIsVisibleOnWorkspace(window, activeWorkspace));
 }
 
-export function hasMaximizedWindowOnMonitor(monitor) {
-    return visibleWindowsOnMonitor(monitor).some(windowCoversPanel);
+export function hasFullHeightWindowOnMonitor(monitor) {
+    return visibleWindowsOnMonitor(monitor).some(window => window.maximized_vertically);
 }
 
 export function hasWindowAffectingPanel(

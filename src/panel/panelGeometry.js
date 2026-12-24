@@ -5,7 +5,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {dynamicTaskbarEnabled} from '../shared/panelModeSettings.js';
 import {panelIsMinimumEdge, panelIsVertical} from '../shared/panelPositionUtils.js';
-import {hasMaximizedWindowOnMonitor} from './panelWindowQueries.js';
+import {hasFullHeightWindowOnMonitor} from './panelWindowQueries.js';
 
 export function panelGeometry(
     settings,
@@ -59,7 +59,7 @@ export function floatingPanelEdgeGap(settings, monitor) {
     if (settings.get_boolean('taskbar-floating-snap-to-edge') &&
         !settings.get_boolean('panel-autohide-enabled') &&
         !settings.get_boolean('panel-dodge-windows-enabled') &&
-        hasMaximizedWindowOnMonitor(monitor)) {
+        hasFullHeightWindowOnMonitor(monitor)) {
         return 0;
     }
 
