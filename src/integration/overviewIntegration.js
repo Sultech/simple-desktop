@@ -59,15 +59,11 @@ export class OverviewIntegration {
         this._spreadHiddenId = 0;
         this._oldHasWorkspaces = null;
         this._tracker = Shell.WindowTracker.get_default();
-        this._startupState = null;
         this._startupOverviewId = 0;
         this._maximizedWindowDrag = null;
     }
 
     enable() {
-        this._startupState = {
-            hasOverview: Main.sessionMode.hasOverview,
-        };
         this._settings.connectObject(
             'changed::default-gnome-panel', () => {
                 this._syncStartupOverview();
@@ -129,20 +125,21 @@ export class OverviewIntegration {
             this
         );
         if (Main.layoutManager._startingUp) {
-            Main.layoutManager.connectObject('startup-complete', () => {
-                if (this._startupState) {
-                    const startInOverview =
-                        this._shouldStartInOverview();
-                    Main.sessionMode.hasOverview = startInOverview ||
-                        this._startupState.hasOverview;
-                    if (startInOverview)
+            Main.layoutManager.connectObject(
+                'startup-prepared', () => this._syncStartupOverview(),
+                'startup-complete', () => {
+                    Main.sessionMode.hasOverview = true;
+                    if (this._shouldStartInOverview())
                         this._queueStartupOverview();
                     else
                         Main.overview.hide();
-                }
-            }, this);
+                },
+                this
+            );
+            this._syncStartupOverview();
+            if (Main.overview.visible && !this._shouldStartInOverview())
+                Main.overview.hide();
         }
-        this._syncStartupOverview();
         this._syncDashVisibility();
         this._watchDashVisibility();
         this._adaptAllocation();
@@ -164,7 +161,8 @@ export class OverviewIntegration {
         this._injectionManager.clear();
         this._injectionManager = null;
         this._bottomInsets = null;
-        this._restoreStartupOverview();
+        if (Main.layoutManager._startingUp)
+            Main.sessionMode.hasOverview = true;
         this._restoreDash(restoreVisible);
         this.queueRelayout();
         this._maximizedWindowDrag = null;
@@ -302,20 +300,8 @@ export class OverviewIntegration {
     }
 
     _syncStartupOverview() {
-        if (!this._startupState)
-            return;
-
-        const startInOverview = this._shouldStartInOverview();
         if (Main.layoutManager._startingUp)
-            Main.sessionMode.hasOverview = startInOverview;
-    }
-
-    _restoreStartupOverview() {
-        if (!this._startupState)
-            return;
-
-        Main.sessionMode.hasOverview = this._startupState.hasOverview;
-        this._startupState = null;
+            Main.sessionMode.hasOverview = this._shouldStartInOverview();
     }
 
     _syncDashVisibility() {
