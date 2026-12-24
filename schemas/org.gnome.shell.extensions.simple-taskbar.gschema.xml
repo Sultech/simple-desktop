@@ -665,7 +665,15 @@
     </key>
     <key name="taskbar-floating-snap-to-edge" type="b">
       <default>true</default>
-      <summary>Snap the floating taskbar to the screen edge when a window is maximized</summary>
+      <summary>Close the floating taskbar gap when the windows chosen in taskbar-floating-snap-mode need it</summary>
+    </key>
+    <key name="taskbar-floating-snap-mode" type="s">
+      <choices>
+        <choice value="full-height-windows"/>
+        <choice value="nearby-windows"/>
+      </choices>
+      <default>'full-height-windows'</default>
+      <summary>Windows that snap the floating taskbar to the screen edge</summary>
     </key>
     <key name="taskbar-floating-window-gap" type="i">
       <range min="0" max="32"/>

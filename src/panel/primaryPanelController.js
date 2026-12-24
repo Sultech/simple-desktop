@@ -221,7 +221,8 @@ export class PrimaryPanelController {
         this._themeController = new PrimaryPanelThemeController(
             this._settings,
             this._stateController.oldPanelStyle,
-            monitor => this._panelGeometry(monitor)
+            monitor => this._panelGeometry(monitor),
+            () => this.getPanelEdgeGap()
         );
         this._configureAdaptivePanelAllocation();
         this._configureHotCornerSizing();

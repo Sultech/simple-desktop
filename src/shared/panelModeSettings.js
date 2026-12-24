@@ -25,6 +25,11 @@ export const TASKBAR_GEOMETRY_KEYS = Object.freeze([
     'windows-xp-theme-enabled',
 ]);
 
+export const FLOATING_SNAP_MODE = Object.freeze({
+    FULL_HEIGHT_WINDOWS: 'full-height-windows',
+    NEARBY_WINDOWS: 'nearby-windows',
+});
+
 export const DOCK_FLOATING_KEYS = Object.freeze([
     'dock-panel-mode',
     'dock-floating',

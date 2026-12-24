@@ -896,7 +896,7 @@ export class ExtensionPanelController {
             borderEnabled,
             blurActive: !windowsXpThemeEnabled && blurActive,
             floating,
-            radius: floating ? floatingPanelCornerRadius(this._settings, this._monitor) : 0,
+            radius: floating ? floatingPanelCornerRadius(this._settings, this._geometryController.getPanelEdgeGap()) : 0,
         }));
     }
 

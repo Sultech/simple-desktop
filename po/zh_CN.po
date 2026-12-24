@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simple-taskbar 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 00:42+0000\n"
+"POT-Creation-Date: 2026-12-24 23:22+0000\n"
 "PO-Revision-Date: 2026-08-08 22:01+0800\n"
 "Last-Translator: adogecheems <adogecheems@outlook.com>\n"
 "Language-Team: Chinese (simplified) <master@mmoe.work>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: src/panel/showDesktopButtonController.js:151
-#: src/overflow/applicationOverflowItemController.js:129
+#: src/overflow/applicationOverflowItemController.js:128
 msgid "Show desktop"
 msgstr "展示桌面"
 
@@ -27,7 +27,7 @@ msgid "Application overflow"
 msgstr "应用溢出"
 
 #: prefs.js:67 src/prefs/applicationIconsGroup.js:219
-#: src/prefs/panelShapeRows.js:306
+#: src/prefs/panelShapeRows.js:307
 msgid "Left"
 msgstr "左侧"
 
@@ -36,7 +36,7 @@ msgid "Center"
 msgstr "居中"
 
 #: prefs.js:69 src/prefs/applicationIconsGroup.js:220
-#: src/prefs/panelShapeRows.js:306
+#: src/prefs/panelShapeRows.js:307
 msgid "Right"
 msgstr "右侧"
 
@@ -663,17 +663,17 @@ msgstr "样式"
 msgid "Choose the shape of indicators around running applications"
 msgstr "选择正在运行的应用周围指示器的形状"
 
-#: src/prefs/applicationIconsGroup.js:215 src/prefs/panelShapeRows.js:299
+#: src/prefs/applicationIconsGroup.js:215 src/prefs/panelShapeRows.js:300
 #: src/prefs/startMenuPage.js:102
 msgid "Position"
 msgstr "位置"
 
-#: src/prefs/applicationIconsGroup.js:217 src/prefs/panelShapeRows.js:306
+#: src/prefs/applicationIconsGroup.js:217 src/prefs/panelShapeRows.js:307
 #: src/prefs/panelPositionChoices.js:13
 msgid "Top"
 msgstr "顶部"
 
-#: src/prefs/applicationIconsGroup.js:218 src/prefs/panelShapeRows.js:306
+#: src/prefs/applicationIconsGroup.js:218 src/prefs/panelShapeRows.js:307
 #: src/prefs/panelPositionChoices.js:15
 msgid "Bottom"
 msgstr "底部"
@@ -682,7 +682,7 @@ msgstr "底部"
 msgid "Choose which edge of the application icon to use"
 msgstr "选择使用应用图标的哪一边"
 
-#: src/prefs/applicationIconsGroup.js:227 src/prefs/panelShapeRows.js:347
+#: src/prefs/applicationIconsGroup.js:227 src/prefs/panelShapeRows.js:348
 msgid "Size"
 msgstr "大小"
 
@@ -879,7 +879,7 @@ msgstr "玻璃"
 msgid "Classic"
 msgstr "经典"
 
-#: src/prefs/highlightSettingsGroup.js:99 src/prefs/panelShapeRows.js:378
+#: src/prefs/highlightSettingsGroup.js:99 src/prefs/panelShapeRows.js:379
 #: src/prefs/panelItemsPage.js:111
 msgid "Corner Radius"
 msgstr "圆角半径"
@@ -1397,185 +1397,196 @@ msgstr "在 Dock 朝向工作区的一侧显示细边框"
 msgid "Set by Match Thickness to Icon Size"
 msgstr "由“厚度匹配图标尺寸”设置"
 
-#: src/prefs/panelShapeRows.js:213
+#: src/prefs/panelShapeRows.js:214
 msgid "Preview of the Dock"
 msgstr "Dock 预览"
 
-#: src/prefs/panelShapeRows.js:215
+#: src/prefs/panelShapeRows.js:216
 msgid "Preview of the panel"
 msgstr "面板预览"
 
-#: src/prefs/panelShapeRows.js:215
+#: src/prefs/panelShapeRows.js:216
 msgid "Preview of the taskbar"
 msgstr "任务栏预览"
 
-#: src/prefs/panelShapeRows.js:296
+#: src/prefs/panelShapeRows.js:297
 msgid "Placement"
 msgstr "位置"
 
-#: src/prefs/panelShapeRows.js:302
+#: src/prefs/panelShapeRows.js:303
 msgid "Screen edge the Dock sits on"
 msgstr "Dock 所在的屏幕边缘"
 
-#: src/prefs/panelShapeRows.js:303
+#: src/prefs/panelShapeRows.js:304
 msgid "Screen edge the taskbar sits on"
 msgstr "任务栏所在的屏幕边缘"
 
-#: src/prefs/panelShapeRows.js:304
+#: src/prefs/panelShapeRows.js:305
 msgid "Screen edge the panel sits on"
 msgstr "面板所在的屏幕边缘"
 
-#: src/prefs/panelShapeRows.js:312
+#: src/prefs/panelShapeRows.js:313
 msgid "Shape"
 msgstr "形状"
 
-#: src/prefs/panelShapeRows.js:313
+#: src/prefs/panelShapeRows.js:314
 msgid "Full width or only as long as needed"
 msgstr "全宽或仅按需要的长度"
 
-#: src/prefs/panelShapeRows.js:316
+#: src/prefs/panelShapeRows.js:317
 msgid "Full Width"
 msgstr "全宽"
 
-#: src/prefs/panelShapeRows.js:317
+#: src/prefs/panelShapeRows.js:318
 msgid "Fit to Contents"
 msgstr "适应内容"
 
-#: src/prefs/panelShapeRows.js:322
+#: src/prefs/panelShapeRows.js:323
 msgid "Floating"
 msgstr "悬浮"
 
-#: src/prefs/panelShapeRows.js:325
+#: src/prefs/panelShapeRows.js:326
 msgid "Leave a gap between the Dock and the screen edge"
 msgstr "在 Dock 与屏幕边缘之间留出间距"
 
-#: src/prefs/panelShapeRows.js:326
+#: src/prefs/panelShapeRows.js:327
 msgid "Leave a gap between the taskbar and the screen edge"
 msgstr "在任务栏与屏幕边缘之间留出间距"
 
-#: src/prefs/panelShapeRows.js:327
+#: src/prefs/panelShapeRows.js:328
 msgid "Leave a gap between the panel and the screen edge"
 msgstr "在面板与屏幕边缘之间留出间距"
 
-#: src/prefs/panelShapeRows.js:366
+#: src/prefs/panelShapeRows.js:367
 msgid "Maximum Length"
 msgstr "最大长度"
 
-#: src/prefs/panelShapeRows.js:368
+#: src/prefs/panelShapeRows.js:369
 msgid "Limit the Dock to this percentage of the monitor length"
 msgstr "将 Dock 限制为显示器长度的此百分比"
 
-#: src/prefs/panelShapeRows.js:369
+#: src/prefs/panelShapeRows.js:370
 msgid "Limit the taskbar to this percentage of the monitor length"
 msgstr "将任务栏限制为显示器长度的此百分比"
 
-#: src/prefs/panelShapeRows.js:370
+#: src/prefs/panelShapeRows.js:371
 msgid "Limit the panel to this percentage of the monitor length"
 msgstr "将面板限制为显示器长度的此百分比"
 
-#: src/prefs/panelShapeRows.js:372
+#: src/prefs/panelShapeRows.js:373
 msgid "Floating Gap"
 msgstr "悬浮间距"
 
-#: src/prefs/panelShapeRows.js:373
+#: src/prefs/panelShapeRows.js:374
 msgid "Distance between the floating Dock and the screen edge"
 msgstr "悬浮 Dock 与屏幕边缘之间的距离"
 
-#: src/prefs/panelShapeRows.js:374
+#: src/prefs/panelShapeRows.js:375
 msgid "Distance between the floating taskbar and the screen edge"
 msgstr "悬浮任务栏与屏幕边缘之间的距离"
 
-#: src/prefs/panelShapeRows.js:375
+#: src/prefs/panelShapeRows.js:376
 msgid "Distance between the floating panel and the screen edge"
 msgstr "悬浮面板与屏幕边缘之间的距离"
 
-#: src/prefs/panelShapeRows.js:379
+#: src/prefs/panelShapeRows.js:380
 msgid "Round the corners of the floating or fit-to-contents Dock"
 msgstr "将悬浮或适应内容的 Dock 的角变圆"
 
-#: src/prefs/panelShapeRows.js:380
+#: src/prefs/panelShapeRows.js:381
 msgid "Round the corners of the floating or fit-to-contents taskbar"
 msgstr "将悬浮或适应内容的任务栏的角变圆"
 
-#: src/prefs/panelShapeRows.js:381
+#: src/prefs/panelShapeRows.js:382
 msgid "Round the corners of the floating or fit-to-contents panel"
 msgstr "将悬浮或适应内容的面板的角变圆"
 
-#: src/prefs/panelShapeRows.js:383 src/prefs/panelShapeRows.js:389
+#: src/prefs/panelShapeRows.js:384 src/prefs/panelShapeRows.js:390
 msgid "Side Padding"
 msgstr "两端内边距"
 
-#: src/prefs/panelShapeRows.js:385
+#: src/prefs/panelShapeRows.js:386
 msgid "Space inside both ends of the Dock"
 msgstr "Dock 两端的内部间距"
 
-#: src/prefs/panelShapeRows.js:386
+#: src/prefs/panelShapeRows.js:387
 msgid "Space inside both ends of the taskbar"
 msgstr "任务栏两端的内部间距"
 
-#: src/prefs/panelShapeRows.js:387
+#: src/prefs/panelShapeRows.js:388
 msgid "Space inside both ends of the panel"
 msgstr "面板两端的内部间距"
 
-#: src/prefs/panelShapeRows.js:391
+#: src/prefs/panelShapeRows.js:392
 msgid "Space inside both ends of the full-width Dock"
 msgstr "全宽 Dock 两端的内部间距"
 
-#: src/prefs/panelShapeRows.js:392
+#: src/prefs/panelShapeRows.js:393
 msgid "Space inside both ends of the full-width taskbar"
 msgstr "全宽任务栏两端的内部间距"
 
-#: src/prefs/panelShapeRows.js:393
+#: src/prefs/panelShapeRows.js:394
 msgid "Space inside both ends of the full-width panel"
 msgstr "全宽面板两端的内部间距"
 
-#: src/prefs/panelShapeRows.js:395
+#: src/prefs/panelShapeRows.js:396
 msgid "Highlight Edge Gap"
 msgstr "高亮边缘间距"
 
-#: src/prefs/panelShapeRows.js:397
+#: src/prefs/panelShapeRows.js:398
 msgid "Space between the highlight and the edges of the Dock"
 msgstr "高亮与 Dock 边缘之间的距离"
 
-#: src/prefs/panelShapeRows.js:398
+#: src/prefs/panelShapeRows.js:399
 msgid "Space between the highlight and the edges of the taskbar"
 msgstr "高亮与任务栏边缘之间的间距"
 
-#: src/prefs/panelShapeRows.js:399
+#: src/prefs/panelShapeRows.js:400
 msgid "Space between the highlight and the edges of the panel"
 msgstr "高亮与面板边缘之间的间距"
 
-#: src/prefs/panelShapeRows.js:402
-msgid "When a Window Is Maximized"
-msgstr "窗口最大化时"
+#: src/prefs/panelShapeRows.js:403
+msgid "When Windows Get Close"
+msgstr "窗口靠近时"
 
-#: src/prefs/panelShapeRows.js:406
-msgid "Snap to Screen Edge When Maximized"
-msgstr "窗口最大化时贴靠屏幕边缘"
+#: src/prefs/panelShapeRows.js:407
+msgid "Snap to Screen Edge"
+msgstr "贴靠屏幕边缘"
 
-#: src/prefs/panelShapeRows.js:408
+#: src/prefs/panelShapeRows.js:409
 msgid ""
-"Close the floating gap for maximized windows and stretch full-length layouts "
-"to the screen edge"
-msgstr "窗口最大化时取消悬浮间距，并将全长布局延伸到屏幕边缘"
+"Close the floating gap and stretch full-length layouts to the screen edge"
+msgstr "消除悬浮间距，并将全长布局延伸至屏幕边缘"
 
-#: src/prefs/panelShapeRows.js:412
+#: src/prefs/panelShapeRows.js:413
+msgid "Windows to Snap For"
+msgstr "触发贴靠的窗口"
+
+#: src/prefs/panelShapeRows.js:415
+msgid "Maximized or tiled windows"
+msgstr "最大化或平铺的窗口"
+
+#: src/prefs/panelShapeRows.js:416
+msgid "Any nearby window"
+msgstr "任何靠近的窗口"
+
+#: src/prefs/panelShapeRows.js:421
 msgid "Maximized Window Gap"
 msgstr "最大化窗口间距"
 
-#: src/prefs/panelShapeRows.js:418
+#: src/prefs/panelShapeRows.js:427
 msgid "Distance between maximized windows and the floating Dock"
 msgstr "最大化窗口与悬浮 Dock 之间的距离"
 
-#: src/prefs/panelShapeRows.js:419
+#: src/prefs/panelShapeRows.js:428
 msgid "Distance between maximized windows and the floating taskbar"
 msgstr "最大化窗口与悬浮任务栏之间的距离"
 
-#: src/prefs/panelShapeRows.js:420
+#: src/prefs/panelShapeRows.js:429
 msgid "Distance between maximized windows and the floating panel"
 msgstr "最大化窗口与悬浮面板之间的距离"
 
-#: src/prefs/panelShapeRows.js:436
+#: src/prefs/panelShapeRows.js:445
 msgid "Needs Visibility set to Always Shown"
 msgstr "需要将可见性设为“始终显示”"
 
@@ -2859,8 +2870,8 @@ msgid "Choose what the Start Menu shows when it opens"
 msgstr "选择开始菜单打开时显示的内容"
 
 #: src/prefs/startMenuPage.js:222 src/prefs/startMenuPreview.js:38
-#: src/startMenu/startMenuController.js:860
-#: src/startMenu/startMenuController.js:968
+#: src/startMenu/startMenuController.js:863
+#: src/startMenu/startMenuController.js:972
 msgid "Pinned"
 msgstr "已固定"
 
@@ -2921,7 +2932,7 @@ msgid "Use your account picture in the Start Menu"
 msgstr "在开始菜单中使用您的账户头像"
 
 #: src/prefs/startMenuPage.js:264
-#: src/startMenu/startMenuFooterController.js:107
+#: src/startMenu/startMenuFooterController.js:109
 msgid "Power Options"
 msgstr "电源选项"
 
@@ -3105,8 +3116,8 @@ msgid "Open General"
 msgstr "打开“常规”"
 
 #: src/prefs/startMenuPreview.js:40 src/prefs/startMenuPreview.js:72
-#: src/startMenu/startMenuController.js:865
-#: src/startMenu/startMenuController.js:1063
+#: src/startMenu/startMenuController.js:868
+#: src/startMenu/startMenuController.js:1067
 msgid "All apps"
 msgstr "所有应用"
 
@@ -3685,36 +3696,36 @@ msgstr "Dock 和面板行为"
 msgid "Scroll actions, menus, notifications, and multiple monitors"
 msgstr "滚动操作、菜单、通知和多显示器"
 
-#: src/startMenu/startMenuController.js:156
+#: src/startMenu/startMenuController.js:160
 msgid "Folder"
 msgstr "文件夹"
 
-#: src/startMenu/startMenuController.js:170
+#: src/startMenu/startMenuController.js:174
 msgid "Remove folder"
 msgstr "移除文件夹"
 
-#: src/startMenu/startMenuController.js:171
+#: src/startMenu/startMenuController.js:175
 msgid "Open All"
 msgstr "全部打开"
 
-#: src/startMenu/startMenuController.js:505
+#: src/startMenu/startMenuController.js:511
 msgid "Search"
 msgstr "搜索"
 
-#: src/startMenu/startMenuController.js:879
+#: src/startMenu/startMenuController.js:882
 msgid "Back"
 msgstr "返回"
 
-#: src/startMenu/startMenuController.js:1041
+#: src/startMenu/startMenuController.js:1045
 #: src/panel/folderMenuController.js:256
 msgid "This folder is empty"
 msgstr "此文件夹为空"
 
-#: src/startMenu/startMenuController.js:1106
+#: src/startMenu/startMenuController.js:1110
 msgid "Search results"
 msgstr "搜索结果"
 
-#: src/startMenu/startMenuController.js:1132
+#: src/startMenu/startMenuController.js:1136
 msgid "No results found"
 msgstr "未找到结果"
 
@@ -3782,7 +3793,7 @@ msgstr "科学"
 msgid "Utilities"
 msgstr "实用工具"
 
-#: src/startMenu/startMenuFooterController.js:99
+#: src/startMenu/startMenuFooterController.js:101
 msgid "Settings"
 msgstr "设置"
 
@@ -3907,8 +3918,8 @@ msgstr "打开"
 msgid "Untitled Window"
 msgstr "无标题窗口"
 
-#: src/taskbar/taskbarAppearanceController.js:698
-#: src/taskbar/taskbarController.js:1439 src/taskbar/taskbarController.js:1441
+#: src/taskbar/taskbarAppearanceController.js:739
+#: src/taskbar/taskbarController.js:1450 src/taskbar/taskbarController.js:1452
 msgid "running"
 msgstr "正在运行"
 
@@ -3988,7 +3999,7 @@ msgstr "面板设置"
 msgid "Taskbar Settings"
 msgstr "任务栏设置"
 
-#: src/overflow/trayOverflowController.js:295
+#: src/overflow/trayOverflowController.js:309
 msgid "Tray icons"
 msgstr "托盘图标"
 
@@ -4229,6 +4240,9 @@ msgstr "需要 Spotlight"
 #: src/startMenu/startButtonMenuController.js:262
 msgid "Start Menu Settings"
 msgstr "开始菜单设置"
+
+#~ msgid "When a Window Is Maximized"
+#~ msgstr "窗口最大化时"
 
 #~ msgid "Layouts"
 #~ msgstr "布局"

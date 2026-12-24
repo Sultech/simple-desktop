@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simple-taskbar 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 00:42+0000\n"
+"POT-Creation-Date: 2026-12-24 23:22+0000\n"
 "PO-Revision-Date: 2026-07-20 09:00+0300\n"
 "Last-Translator: NaumovSN\n"
 "Language-Team: Russian\n"
@@ -18,7 +18,7 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: src/panel/showDesktopButtonController.js:151
-#: src/overflow/applicationOverflowItemController.js:129
+#: src/overflow/applicationOverflowItemController.js:128
 msgid "Show desktop"
 msgstr "Показать рабочий стол"
 
@@ -27,7 +27,7 @@ msgid "Application overflow"
 msgstr "Переполнение приложений"
 
 #: prefs.js:67 src/prefs/applicationIconsGroup.js:219
-#: src/prefs/panelShapeRows.js:306
+#: src/prefs/panelShapeRows.js:307
 msgid "Left"
 msgstr "Слева"
 
@@ -36,7 +36,7 @@ msgid "Center"
 msgstr "По центру"
 
 #: prefs.js:69 src/prefs/applicationIconsGroup.js:220
-#: src/prefs/panelShapeRows.js:306
+#: src/prefs/panelShapeRows.js:307
 msgid "Right"
 msgstr "Справа"
 
@@ -670,17 +670,17 @@ msgstr "Стиль"
 msgid "Choose the shape of indicators around running applications"
 msgstr "Выберите форму индикаторов вокруг запущенных приложений"
 
-#: src/prefs/applicationIconsGroup.js:215 src/prefs/panelShapeRows.js:299
+#: src/prefs/applicationIconsGroup.js:215 src/prefs/panelShapeRows.js:300
 #: src/prefs/startMenuPage.js:102
 msgid "Position"
 msgstr "Положение"
 
-#: src/prefs/applicationIconsGroup.js:217 src/prefs/panelShapeRows.js:306
+#: src/prefs/applicationIconsGroup.js:217 src/prefs/panelShapeRows.js:307
 #: src/prefs/panelPositionChoices.js:13
 msgid "Top"
 msgstr "Вверху"
 
-#: src/prefs/applicationIconsGroup.js:218 src/prefs/panelShapeRows.js:306
+#: src/prefs/applicationIconsGroup.js:218 src/prefs/panelShapeRows.js:307
 #: src/prefs/panelPositionChoices.js:15
 msgid "Bottom"
 msgstr "Внизу"
@@ -689,7 +689,7 @@ msgstr "Внизу"
 msgid "Choose which edge of the application icon to use"
 msgstr "Выберите край значка приложения, который будет использоваться"
 
-#: src/prefs/applicationIconsGroup.js:227 src/prefs/panelShapeRows.js:347
+#: src/prefs/applicationIconsGroup.js:227 src/prefs/panelShapeRows.js:348
 msgid "Size"
 msgstr "Размер"
 
@@ -902,7 +902,7 @@ msgstr "Стекло"
 msgid "Classic"
 msgstr "Классический"
 
-#: src/prefs/highlightSettingsGroup.js:99 src/prefs/panelShapeRows.js:378
+#: src/prefs/highlightSettingsGroup.js:99 src/prefs/panelShapeRows.js:379
 #: src/prefs/panelItemsPage.js:111
 msgid "Corner Radius"
 msgstr "Радиус скругления углов"
@@ -1437,187 +1437,196 @@ msgstr ""
 msgid "Set by Match Thickness to Icon Size"
 msgstr "Задаётся параметром «Подстраивать толщину под размер значков»"
 
-#: src/prefs/panelShapeRows.js:213
+#: src/prefs/panelShapeRows.js:214
 msgid "Preview of the Dock"
 msgstr "Предпросмотр Dock"
 
-#: src/prefs/panelShapeRows.js:215
+#: src/prefs/panelShapeRows.js:216
 msgid "Preview of the panel"
 msgstr "Предпросмотр панели"
 
-#: src/prefs/panelShapeRows.js:215
+#: src/prefs/panelShapeRows.js:216
 msgid "Preview of the taskbar"
 msgstr "Предпросмотр панели задач"
 
-#: src/prefs/panelShapeRows.js:296
+#: src/prefs/panelShapeRows.js:297
 msgid "Placement"
 msgstr "Расположение"
 
-#: src/prefs/panelShapeRows.js:302
+#: src/prefs/panelShapeRows.js:303
 msgid "Screen edge the Dock sits on"
 msgstr "Край экрана, у которого находится Dock"
 
-#: src/prefs/panelShapeRows.js:303
+#: src/prefs/panelShapeRows.js:304
 msgid "Screen edge the taskbar sits on"
 msgstr "Край экрана, у которого находится панель задач"
 
-#: src/prefs/panelShapeRows.js:304
+#: src/prefs/panelShapeRows.js:305
 msgid "Screen edge the panel sits on"
 msgstr "Край экрана, у которого находится панель"
 
-#: src/prefs/panelShapeRows.js:312
+#: src/prefs/panelShapeRows.js:313
 msgid "Shape"
 msgstr "Форма"
 
-#: src/prefs/panelShapeRows.js:313
+#: src/prefs/panelShapeRows.js:314
 msgid "Full width or only as long as needed"
 msgstr "Во всю ширину или только по необходимой длине"
 
-#: src/prefs/panelShapeRows.js:316
+#: src/prefs/panelShapeRows.js:317
 msgid "Full Width"
 msgstr "Во всю ширину"
 
-#: src/prefs/panelShapeRows.js:317
+#: src/prefs/panelShapeRows.js:318
 msgid "Fit to Contents"
 msgstr "По содержимому"
 
-#: src/prefs/panelShapeRows.js:322
+#: src/prefs/panelShapeRows.js:323
 msgid "Floating"
 msgstr "Плавающая"
 
-#: src/prefs/panelShapeRows.js:325
+#: src/prefs/panelShapeRows.js:326
 msgid "Leave a gap between the Dock and the screen edge"
 msgstr "Оставлять отступ между Dock и краем экрана"
 
-#: src/prefs/panelShapeRows.js:326
+#: src/prefs/panelShapeRows.js:327
 msgid "Leave a gap between the taskbar and the screen edge"
 msgstr "Оставлять отступ между панелью задач и краем экрана"
 
-#: src/prefs/panelShapeRows.js:327
+#: src/prefs/panelShapeRows.js:328
 msgid "Leave a gap between the panel and the screen edge"
 msgstr "Оставлять отступ между панелью и краем экрана"
 
-#: src/prefs/panelShapeRows.js:366
+#: src/prefs/panelShapeRows.js:367
 msgid "Maximum Length"
 msgstr "Максимальная длина"
 
-#: src/prefs/panelShapeRows.js:368
+#: src/prefs/panelShapeRows.js:369
 msgid "Limit the Dock to this percentage of the monitor length"
 msgstr "Ограничить длину Dock этим процентом длины монитора"
 
-#: src/prefs/panelShapeRows.js:369
+#: src/prefs/panelShapeRows.js:370
 msgid "Limit the taskbar to this percentage of the monitor length"
 msgstr "Ограничить панель задач этой долей длины монитора"
 
-#: src/prefs/panelShapeRows.js:370
+#: src/prefs/panelShapeRows.js:371
 msgid "Limit the panel to this percentage of the monitor length"
 msgstr "Ограничить панель этой долей длины монитора"
 
-#: src/prefs/panelShapeRows.js:372
+#: src/prefs/panelShapeRows.js:373
 msgid "Floating Gap"
 msgstr "Отступ плавающей панели"
 
-#: src/prefs/panelShapeRows.js:373
+#: src/prefs/panelShapeRows.js:374
 msgid "Distance between the floating Dock and the screen edge"
 msgstr "Расстояние между плавающим Dock и краем экрана"
 
-#: src/prefs/panelShapeRows.js:374
+#: src/prefs/panelShapeRows.js:375
 msgid "Distance between the floating taskbar and the screen edge"
 msgstr "Расстояние между плавающей панелью задач и краем экрана"
 
-#: src/prefs/panelShapeRows.js:375
+#: src/prefs/panelShapeRows.js:376
 msgid "Distance between the floating panel and the screen edge"
 msgstr "Расстояние между плавающей панелью и краем экрана"
 
-#: src/prefs/panelShapeRows.js:379
+#: src/prefs/panelShapeRows.js:380
 msgid "Round the corners of the floating or fit-to-contents Dock"
 msgstr "Скруглить углы плавающего Dock или Dock по содержимому"
 
-#: src/prefs/panelShapeRows.js:380
+#: src/prefs/panelShapeRows.js:381
 msgid "Round the corners of the floating or fit-to-contents taskbar"
 msgstr "Скруглить углы плавающей панели задач или панели задач по содержимому"
 
-#: src/prefs/panelShapeRows.js:381
+#: src/prefs/panelShapeRows.js:382
 msgid "Round the corners of the floating or fit-to-contents panel"
 msgstr "Скруглить углы плавающей панели или панели по содержимому"
 
-#: src/prefs/panelShapeRows.js:383 src/prefs/panelShapeRows.js:389
+#: src/prefs/panelShapeRows.js:384 src/prefs/panelShapeRows.js:390
 msgid "Side Padding"
 msgstr "Боковые внутренние отступы"
 
-#: src/prefs/panelShapeRows.js:385
+#: src/prefs/panelShapeRows.js:386
 msgid "Space inside both ends of the Dock"
 msgstr "Внутренние отступы на обоих концах Dock"
 
-#: src/prefs/panelShapeRows.js:386
+#: src/prefs/panelShapeRows.js:387
 msgid "Space inside both ends of the taskbar"
 msgstr "Внутренний отступ на обоих концах панели задач"
 
-#: src/prefs/panelShapeRows.js:387
+#: src/prefs/panelShapeRows.js:388
 msgid "Space inside both ends of the panel"
 msgstr "Внутренний отступ на обоих концах панели"
 
-#: src/prefs/panelShapeRows.js:391
+#: src/prefs/panelShapeRows.js:392
 msgid "Space inside both ends of the full-width Dock"
 msgstr "Внутренние отступы на обоих концах Dock во всю ширину экрана"
 
-#: src/prefs/panelShapeRows.js:392
+#: src/prefs/panelShapeRows.js:393
 msgid "Space inside both ends of the full-width taskbar"
 msgstr "Внутренние отступы на обоих концах панели задач во всю ширину экрана"
 
-#: src/prefs/panelShapeRows.js:393
+#: src/prefs/panelShapeRows.js:394
 msgid "Space inside both ends of the full-width panel"
 msgstr "Внутренний отступ на обоих концах панели во всю ширину"
 
-#: src/prefs/panelShapeRows.js:395
+#: src/prefs/panelShapeRows.js:396
 msgid "Highlight Edge Gap"
 msgstr "Отступ подсветки от краёв"
 
-#: src/prefs/panelShapeRows.js:397
+#: src/prefs/panelShapeRows.js:398
 msgid "Space between the highlight and the edges of the Dock"
 msgstr "Расстояние между подсветкой и краями Dock"
 
-#: src/prefs/panelShapeRows.js:398
+#: src/prefs/panelShapeRows.js:399
 msgid "Space between the highlight and the edges of the taskbar"
 msgstr "Расстояние между подсветкой и краями панели задач"
 
-#: src/prefs/panelShapeRows.js:399
+#: src/prefs/panelShapeRows.js:400
 msgid "Space between the highlight and the edges of the panel"
 msgstr "Расстояние между подсветкой и краями панели"
 
-#: src/prefs/panelShapeRows.js:402
-msgid "When a Window Is Maximized"
-msgstr "Когда окно развёрнуто"
+#: src/prefs/panelShapeRows.js:403
+msgid "When Windows Get Close"
+msgstr "Когда окна приближаются"
 
-#: src/prefs/panelShapeRows.js:406
-msgid "Snap to Screen Edge When Maximized"
-msgstr "Прижимать к краю экрана при развёрнутом окне"
+#: src/prefs/panelShapeRows.js:407
+msgid "Snap to Screen Edge"
+msgstr "Прижимать к краю экрана"
 
-#: src/prefs/panelShapeRows.js:408
+#: src/prefs/panelShapeRows.js:409
 msgid ""
-"Close the floating gap for maximized windows and stretch full-length layouts "
-"to the screen edge"
-msgstr ""
-"Убирать отступ плавающей панели для развёрнутых окон и растягивать "
-"полноразмерные макеты до края экрана"
+"Close the floating gap and stretch full-length layouts to the screen edge"
+msgstr "Убирать плавающий отступ и растягивать полноразмерные макеты до края экрана"
 
-#: src/prefs/panelShapeRows.js:412
+#: src/prefs/panelShapeRows.js:413
+msgid "Windows to Snap For"
+msgstr "Прижимать для окон"
+
+#: src/prefs/panelShapeRows.js:415
+msgid "Maximized or tiled windows"
+msgstr "Развёрнутые или размещённые плиткой окна"
+
+#: src/prefs/panelShapeRows.js:416
+msgid "Any nearby window"
+msgstr "Любое окно поблизости"
+
+#: src/prefs/panelShapeRows.js:421
 msgid "Maximized Window Gap"
 msgstr "Отступ от развёрнутых окон"
 
-#: src/prefs/panelShapeRows.js:418
+#: src/prefs/panelShapeRows.js:427
 msgid "Distance between maximized windows and the floating Dock"
 msgstr "Расстояние между развёрнутыми окнами и плавающим Dock"
 
-#: src/prefs/panelShapeRows.js:419
+#: src/prefs/panelShapeRows.js:428
 msgid "Distance between maximized windows and the floating taskbar"
 msgstr "Расстояние между развёрнутыми окнами и плавающей панелью задач"
 
-#: src/prefs/panelShapeRows.js:420
+#: src/prefs/panelShapeRows.js:429
 msgid "Distance between maximized windows and the floating panel"
 msgstr "Расстояние между развёрнутыми окнами и плавающей панелью"
 
-#: src/prefs/panelShapeRows.js:436
+#: src/prefs/panelShapeRows.js:445
 msgid "Needs Visibility set to Always Shown"
 msgstr "Требуется видимость «Всегда показывать»"
 
@@ -2963,8 +2972,8 @@ msgid "Choose what the Start Menu shows when it opens"
 msgstr "Выберите, что показывает меню «Пуск» при открытии"
 
 #: src/prefs/startMenuPage.js:222 src/prefs/startMenuPreview.js:38
-#: src/startMenu/startMenuController.js:860
-#: src/startMenu/startMenuController.js:968
+#: src/startMenu/startMenuController.js:863
+#: src/startMenu/startMenuController.js:972
 msgid "Pinned"
 msgstr "Закреплённые"
 
@@ -3027,7 +3036,7 @@ msgid "Use your account picture in the Start Menu"
 msgstr "Использовать изображение вашей учётной записи в меню «Пуск»"
 
 #: src/prefs/startMenuPage.js:264
-#: src/startMenu/startMenuFooterController.js:107
+#: src/startMenu/startMenuFooterController.js:109
 msgid "Power Options"
 msgstr "Параметры питания"
 
@@ -3216,8 +3225,8 @@ msgid "Open General"
 msgstr "Открыть «Общие»"
 
 #: src/prefs/startMenuPreview.js:40 src/prefs/startMenuPreview.js:72
-#: src/startMenu/startMenuController.js:865
-#: src/startMenu/startMenuController.js:1063
+#: src/startMenu/startMenuController.js:868
+#: src/startMenu/startMenuController.js:1067
 msgid "All apps"
 msgstr "Все приложения"
 
@@ -3822,36 +3831,36 @@ msgstr "Поведение дока и панели"
 msgid "Scroll actions, menus, notifications, and multiple monitors"
 msgstr "Действия при прокрутке, меню, уведомления и несколько мониторов"
 
-#: src/startMenu/startMenuController.js:156
+#: src/startMenu/startMenuController.js:160
 msgid "Folder"
 msgstr "Папка"
 
-#: src/startMenu/startMenuController.js:170
+#: src/startMenu/startMenuController.js:174
 msgid "Remove folder"
 msgstr "Удалить папку"
 
-#: src/startMenu/startMenuController.js:171
+#: src/startMenu/startMenuController.js:175
 msgid "Open All"
 msgstr "Открыть все"
 
-#: src/startMenu/startMenuController.js:505
+#: src/startMenu/startMenuController.js:511
 msgid "Search"
 msgstr "Поиск"
 
-#: src/startMenu/startMenuController.js:879
+#: src/startMenu/startMenuController.js:882
 msgid "Back"
 msgstr "Назад"
 
-#: src/startMenu/startMenuController.js:1041
+#: src/startMenu/startMenuController.js:1045
 #: src/panel/folderMenuController.js:256
 msgid "This folder is empty"
 msgstr "Эта папка пуста"
 
-#: src/startMenu/startMenuController.js:1106
+#: src/startMenu/startMenuController.js:1110
 msgid "Search results"
 msgstr "Результаты поиска"
 
-#: src/startMenu/startMenuController.js:1132
+#: src/startMenu/startMenuController.js:1136
 msgid "No results found"
 msgstr "Результаты не найдены"
 
@@ -3919,7 +3928,7 @@ msgstr "Наука"
 msgid "Utilities"
 msgstr "Утилиты"
 
-#: src/startMenu/startMenuFooterController.js:99
+#: src/startMenu/startMenuFooterController.js:101
 msgid "Settings"
 msgstr "Настройки"
 
@@ -4044,8 +4053,8 @@ msgstr "Открыть"
 msgid "Untitled Window"
 msgstr "Безымянное окно"
 
-#: src/taskbar/taskbarAppearanceController.js:698
-#: src/taskbar/taskbarController.js:1439 src/taskbar/taskbarController.js:1441
+#: src/taskbar/taskbarAppearanceController.js:739
+#: src/taskbar/taskbarController.js:1450 src/taskbar/taskbarController.js:1452
 msgid "running"
 msgstr "запущено"
 
@@ -4127,7 +4136,7 @@ msgstr "Настройки панели"
 msgid "Taskbar Settings"
 msgstr "Настройки панели задач"
 
-#: src/overflow/trayOverflowController.js:295
+#: src/overflow/trayOverflowController.js:309
 msgid "Tray icons"
 msgstr "Значки области уведомлений"
 
@@ -4381,6 +4390,9 @@ msgstr "Требуется Spotlight"
 #: src/startMenu/startButtonMenuController.js:262
 msgid "Start Menu Settings"
 msgstr "Настройки меню «Пуск»"
+
+#~ msgid "When a Window Is Maximized"
+#~ msgstr "Когда окно развёрнуто"
 
 #~ msgid "Layouts"
 #~ msgstr "Макеты"

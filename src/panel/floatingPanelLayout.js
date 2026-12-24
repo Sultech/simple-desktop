@@ -8,6 +8,7 @@ import * as Config from 'resource:///org/gnome/shell/misc/config.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {panelGeometry} from './panelGeometry.js';
+import {FLOATING_SNAP_MODE} from '../shared/panelModeSettings.js';
 import {panelIsMinimumEdge, panelIsVertical} from '../shared/panelPositionUtils.js';
 import {FloatingPanelWindowTracker} from './floatingPanelWindowTracker.js';
 import {panelContentLength} from './panelLayout.js';
@@ -28,7 +29,7 @@ export class FloatingPanelLayout {
         this._onPosition = onPosition;
         this._strutName = strutName;
         this._panelLayoutUpdater = new PanelLayoutUpdater(onContentChanged);
-        this._windowTracker = new FloatingPanelWindowTracker(onPosition);
+        this._windowTracker = new FloatingPanelWindowTracker(onPosition, () => this._onWindowMoved());
         this._lastEdgeGap = null;
         this._baseLength = null;
         this._panelLength = null;
@@ -44,6 +45,7 @@ export class FloatingPanelLayout {
             'changed::panel-dodge-windows-enabled', () => this._onPosition(),
             'changed::taskbar-floating-gap', () => this._onPosition(),
             'changed::taskbar-floating-snap-to-edge', () => this._onPosition(),
+            'changed::taskbar-floating-snap-mode', () => this._onPosition(),
             'changed::taskbar-floating-window-gap', () => this._onPosition(),
             this
         );
@@ -149,6 +151,13 @@ export class FloatingPanelLayout {
         this._panelLength = length;
         this._onPosition(false, false);
         this._panelLayoutUpdater.queue();
+    }
+
+    _onWindowMoved() {
+        if (this._getMonitor() &&
+            this._settings.get_string('taskbar-floating-snap-mode') === FLOATING_SNAP_MODE.NEARBY_WINDOWS &&
+            this._getEdgeGap() !== this._lastEdgeGap)
+            this._onPosition(true, true);
     }
 
     _createStrut() {

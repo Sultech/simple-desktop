@@ -175,8 +175,11 @@ export class DockController {
     }
 
     getPanelEdgeGap() {
-        return dockFloatingEnabled(this._settings)
-            ? floatingPanelEdgeGap(this._settings, this._monitor) : 0;
+        if (!dockFloatingEnabled(this._settings))
+            return 0;
+
+        const length = this._settings.get_boolean('dock-panel-mode') ? null : this._layout.baseLength;
+        return floatingPanelEdgeGap(this._settings, this._monitor, this._getPanelHeight(), length);
     }
 
     getLimitRevealToPanel() {

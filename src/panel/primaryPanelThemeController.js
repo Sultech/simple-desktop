@@ -58,10 +58,11 @@ const SUBTLE_SCREEN_INDICATORS_CLASS =
     'simple-taskbar-subtle-screen-indicators';
 
 export class PrimaryPanelThemeController {
-    constructor(settings, oldPanelStyle, getPanelGeometry) {
+    constructor(settings, oldPanelStyle, getPanelGeometry, getPanelEdgeGap) {
         this._settings = settings;
         this._oldPanelStyle = oldPanelStyle;
         this._getPanelGeometry = getPanelGeometry;
+        this._getPanelEdgeGap = getPanelEdgeGap;
         this._blurMyShellPanelSettings = null;
         this._transparencyRepairId = 0;
         this._blurMyShellSyncId = 0;
@@ -181,7 +182,7 @@ export class PrimaryPanelThemeController {
 
         const floating = taskbarGeometryEnabled(this._settings);
         const monitor = Main.layoutManager.primaryMonitor;
-        const radius = floating ? floatingPanelCornerRadius(this._settings, monitor) : 0;
+        const radius = floating ? floatingPanelCornerRadius(this._settings, this._getPanelEdgeGap()) : 0;
         if (floating)
             Main.panel.add_style_class_name('simple-taskbar-floating');
         else
@@ -258,6 +259,7 @@ export class PrimaryPanelThemeController {
         this._stSettings = null;
         this._oldPanelStyle = null;
         this._getPanelGeometry = null;
+        this._getPanelEdgeGap = null;
         this._settings = null;
     }
 

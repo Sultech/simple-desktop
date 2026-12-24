@@ -4,8 +4,9 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 export class FloatingPanelWindowTracker {
-    constructor(onPosition) {
+    constructor(onPosition, onWindowMoved) {
         this._onPosition = onPosition;
+        this._onWindowMoved = onWindowMoved;
         this._workspaceWindows = new Set();
         this._activeWorkspace = null;
     }
@@ -42,6 +43,7 @@ export class FloatingPanelWindowTracker {
         this._workspaceWindows.clear();
         this._activeWorkspace = null;
         this._onPosition = null;
+        this._onWindowMoved = null;
     }
 
     _syncWorkspaceWindows() {
@@ -84,6 +86,8 @@ export class FloatingPanelWindowTracker {
             () => this._onPosition(true, true),
             'notify::minimized',
             () => this._onPosition(true, true),
+            'position-changed', () => this._onWindowMoved(),
+            'size-changed', () => this._onWindowMoved(),
             this
         );
     }

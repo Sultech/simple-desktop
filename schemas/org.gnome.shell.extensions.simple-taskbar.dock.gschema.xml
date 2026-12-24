@@ -147,7 +147,15 @@
     </key>
     <key name="dock-floating-snap-to-edge" type="b">
       <default>true</default>
-      <summary>Snap the floating Dock to the screen edge when a window is maximized</summary>
+      <summary>Close the floating Dock gap when the windows chosen in dock-floating-snap-mode need it</summary>
+    </key>
+    <key name="dock-floating-snap-mode" type="s">
+      <choices>
+        <choice value="full-height-windows"/>
+        <choice value="nearby-windows"/>
+      </choices>
+      <default>'full-height-windows'</default>
+      <summary>Windows that snap the floating Dock to the screen edge</summary>
     </key>
     <key name="dock-floating-window-gap" type="i">
       <range min="0" max="32"/>

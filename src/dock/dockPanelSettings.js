@@ -47,6 +47,7 @@ const DOCK_SETTING_KEYS = new Map([
     ['edge-reveal-enabled', 'dock-edge-reveal-enabled'],
     ['taskbar-floating-gap', 'dock-floating-gap'],
     ['taskbar-floating-snap-to-edge', 'dock-floating-snap-to-edge'],
+    ['taskbar-floating-snap-mode', 'dock-floating-snap-mode'],
     ['taskbar-floating-window-gap', 'dock-floating-window-gap'],
     ['taskbar-side-padding', 'dock-side-padding'],
     ['taskbar-full-width-side-padding', 'dock-full-width-side-padding'],

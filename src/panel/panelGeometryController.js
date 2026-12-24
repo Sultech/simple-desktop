@@ -105,8 +105,11 @@ export class PanelGeometryController {
     }
 
     getPanelEdgeGap() {
-        return floatingTaskbarEnabled(this._settings)
-            ? floatingPanelEdgeGap(this._settings, this._getMonitor()) : 0;
+        if (!floatingTaskbarEnabled(this._settings))
+            return 0;
+
+        const length = dynamicTaskbarEnabled(this._settings) ? this._layout.baseLength : null;
+        return floatingPanelEdgeGap(this._settings, this._getMonitor(), this._getPanelHeight(), length);
     }
 
     getLimitRevealToPanel() {

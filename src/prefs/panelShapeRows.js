@@ -9,13 +9,14 @@ import {gettext as _} from 'resource:///org/gnome/Shell/Extensions/js/extensions
 import {BAR_PREVIEW_BACKDROP, previewBarThickness, previewIconSize} from './barAppearancePreview.js';
 import {bindPanelLabels, watchPanelLabels} from './panelLabels.js';
 import {fillRoundedRectangle, roundedRectangle, setColor} from './choiceCards.js';
-import {addToggleButtons, alignSwitchColumn, createSwitchExpanderRow, createSwitchRow} from './preferencesWidgets.js';
+import {addComboRow, addToggleButtons, alignSwitchColumn, createSwitchExpanderRow, createSwitchRow} from './preferencesWidgets.js';
 import {createPreviewArea, setPreviewLabel, trackPreviewPointer} from './featurePreview.js';
 import {BAR_PREVIEW_APPS, drawBarItems, fitBarToItems} from './barItems.js';
 import {createPreviewIconLookup, createStartIconLookup} from './previewIcons.js';
 import {addSliderRow} from './sliderRow.js';
 import {setUnavailableReason} from './availabilityNotices.js';
 import {positionIsVertical} from '../shared/panelPositionUtils.js';
+import {FLOATING_SNAP_MODE} from '../shared/panelModeSettings.js';
 import {taskbarIconButtonWidth} from '../shared/panelSizing.js';
 
 const EDGES = Object.freeze(['top', 'bottom', 'left', 'right']);
@@ -399,14 +400,22 @@ export function addShapeSizeRows(page, size, settings, connectSettings, {dock, h
             _('Space between the highlight and the edges of the panel'),
         ]);
 
-    const maximized = addCardGroup(page, {title: _('When a Window Is Maximized')});
+    const maximized = addCardGroup(page, {title: _('When Windows Get Close')});
     const snapKey = `${prefix}-floating-snap-to-edge`;
     const snapRow = addIcon(createSwitchRow(settings, {
         key: snapKey,
-        title: _('Snap to Screen Edge When Maximized'),
+        title: _('Snap to Screen Edge'),
     }), 'window-maximize-symbolic');
-    snapRow.tooltip_text = _('Close the floating gap for maximized windows and stretch full-length layouts to the screen edge');
+    snapRow.tooltip_text = _('Close the floating gap and stretch full-length layouts to the screen edge');
     maximized.add(snapRow);
+    const snapModeRow = addIcon(addComboRow(maximized, settings, {
+        key: `${prefix}-floating-snap-mode`,
+        title: _('Windows to Snap For'),
+        choices: [
+            {value: FLOATING_SNAP_MODE.FULL_HEIGHT_WINDOWS, label: _('Maximized or tiled windows')},
+            {value: FLOATING_SNAP_MODE.NEARBY_WINDOWS, label: _('Any nearby window')},
+        ],
+    }, connectSettings), 'focus-windows-symbolic');
     const windowGapRow = addIcon(addSliderRow(maximized, settings, {
         key: `${prefix}-floating-window-gap`,
         title: _('Maximized Window Gap'),
@@ -435,6 +444,8 @@ export function addShapeSizeRows(page, size, settings, connectSettings, {dock, h
             !settings.get_boolean(keys.dodgeKey);
         const reason = windowsAllowed ? '' : _('Needs Visibility set to Always Shown');
         setUnavailableReason(snapRow, reason);
+        snapModeRow.visible = settings.get_boolean(snapKey);
+        setUnavailableReason(snapModeRow, reason);
         windowGapRow.visible = !settings.get_boolean(snapKey);
         setUnavailableReason(windowGapRow, reason);
     };

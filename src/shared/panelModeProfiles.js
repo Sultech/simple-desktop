@@ -148,6 +148,7 @@ const MODE_SETTING_KEYS = new Set([
     'dock-floating',
     'dock-panel-mode-floating',
     'dock-floating-snap-to-edge',
+    'dock-floating-snap-mode',
     'dock-floating-window-gap',
     'dock-panel-height',
     'dock-panel-height-follow-icon-size',

@@ -3,9 +3,10 @@
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {dynamicTaskbarEnabled} from '../shared/panelModeSettings.js';
+import {DODGE_WINDOW_MODE} from '../shared/autoHideSettings.js';
+import {FLOATING_SNAP_MODE, dynamicTaskbarEnabled} from '../shared/panelModeSettings.js';
 import {panelIsMinimumEdge, panelIsVertical} from '../shared/panelPositionUtils.js';
-import {hasFullHeightWindowOnMonitor} from './panelWindowQueries.js';
+import {hasFullHeightWindowOnMonitor, hasWindowAffectingPanel} from './panelWindowQueries.js';
 
 export function panelGeometry(
     settings,
@@ -52,22 +53,31 @@ export function panelGeometry(
     };
 }
 
-export function floatingPanelEdgeGap(settings, monitor) {
+function floatingPanelShouldSnap(settings, monitor, thickness, length, gap) {
+    if (settings.get_string('taskbar-floating-snap-mode') === FLOATING_SNAP_MODE.FULL_HEIGHT_WINDOWS)
+        return hasFullHeightWindowOnMonitor(monitor);
+
+    const snapArea = panelGeometry(settings, monitor, thickness + gap * 2, 0, null, length);
+    return hasWindowAffectingPanel(monitor, snapArea, DODGE_WINDOW_MODE.ALL_WINDOWS, 0);
+}
+
+export function floatingPanelEdgeGap(settings, monitor, thickness, length) {
+    const gap = settings.get_int('taskbar-floating-gap');
     if (Main.overview.visibleTarget)
-        return settings.get_int('taskbar-floating-gap');
+        return gap;
 
     if (settings.get_boolean('taskbar-floating-snap-to-edge') &&
         !settings.get_boolean('panel-autohide-enabled') &&
         !settings.get_boolean('panel-dodge-windows-enabled') &&
-        hasFullHeightWindowOnMonitor(monitor)) {
+        floatingPanelShouldSnap(settings, monitor, thickness, length, gap)) {
         return 0;
     }
 
-    return settings.get_int('taskbar-floating-gap');
+    return gap;
 }
 
-export function floatingPanelCornerRadius(settings, monitor) {
-    if (!dynamicTaskbarEnabled(settings) && floatingPanelEdgeGap(settings, monitor) === 0)
+export function floatingPanelCornerRadius(settings, edgeGap) {
+    if (!dynamicTaskbarEnabled(settings) && edgeGap === 0)
         return 0;
 
     return settings.get_int('taskbar-corner-radius');
