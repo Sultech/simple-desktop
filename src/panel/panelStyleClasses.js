@@ -42,6 +42,7 @@ export function syncPanelBlurClasses(
 
 export const BLUR_MY_SHELL_PANEL_CLASSES = new Set(BLUR_MY_SHELL_PANEL_STYLES);
 
+const BLUR_MY_SHELL_PANEL_CLASS_PREFIX = 'bms-panel-';
 const OWN_BLUR_CLASSES = new Set(PANEL_BLUR_CLASSES);
 const PANEL_EDGE_CLASSES = new Set([
     'simple-taskbar-panel-top',
@@ -67,9 +68,13 @@ export function syncSecondaryPanelClasses(actor, settings, {
             !PANEL_EDGE_CLASSES.has(style) &&
             style !== 'simple-taskbar-panel-vertical' &&
             !BLUR_MY_SHELL_PANEL_CLASSES.has(style) &&
+            !style.startsWith(BLUR_MY_SHELL_PANEL_CLASS_PREFIX) &&
             !OWN_BLUR_CLASSES.has(style) &&
             !isExcluded(style));
-    classes.push(...keptClasses, 'simple-taskbar-panel', 'simple-taskbar-secondary-panel', ...extraClasses);
+    const blurMyShellClasses = actor.get_style_class_name()
+        .split(/\s+/)
+        .filter(style => style.startsWith(BLUR_MY_SHELL_PANEL_CLASS_PREFIX));
+    classes.push(...keptClasses, ...blurMyShellClasses, 'simple-taskbar-panel', 'simple-taskbar-secondary-panel', ...extraClasses);
     if (panelIsVertical(settings))
         classes.push('simple-taskbar-panel-vertical');
     classes.push(`simple-taskbar-panel-${panelPosition(settings)}`);
