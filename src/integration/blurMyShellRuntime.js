@@ -13,6 +13,7 @@ import {
 const BLUR_MY_SHELL_ROUNDED_PIPELINE = 'pipeline_default_rounded';
 const BLUR_MY_SHELL_DOCK_BLUR_VERSION = 76;
 const BLUR_MY_SHELL_PIPELINE_TINT_VERSION = 80;
+const BLUR_MY_SHELL_POPUP_OPT_IN_VERSION = 78;
 const DOCK_BLUR_TARGET_NAME = 'SimpleTaskbarDock';
 const DOCK_PANEL_BLUR_NAME = 'panelBox';
 export const DOCK_BOX_NAME = 'simpleTaskbarDockBox';
@@ -121,6 +122,11 @@ function blurMyShellVersion() {
 export function blurMyShellTintsWithPipelines() {
     return Boolean(global.blur_my_shell) &&
         blurMyShellVersion() >= BLUR_MY_SHELL_PIPELINE_TINT_VERSION;
+}
+
+export function blurMyShellFollowsPopupRadius() {
+    return Boolean(global.blur_my_shell) &&
+        blurMyShellVersion() >= BLUR_MY_SHELL_POPUP_OPT_IN_VERSION;
 }
 
 export function panelBlurSuitsDock() {

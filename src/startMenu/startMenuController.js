@@ -56,12 +56,14 @@ import {
     shellMenusUseLightTheme,
 } from '../themeUtils.js';
 import {panelTransparencyOpacity} from '../panel/dynamicTransparency.js';
+import {setStyleClass} from '../shared/styleUtils.js';
 import {
     blurMyShellHasKey,
     getBlurMyShellChildSettings,
     getBlurMyShellSettings,
 } from '../shared/blurMyShellUtils.js';
 import {
+    blurMyShellFollowsPopupRadius,
     getPanelBlur,
     getPopupBlur,
 } from '../integration/blurMyShellRuntime.js';
@@ -80,6 +82,8 @@ const SPOTLIGHT_WIDTH = 680;
 const SPOTLIGHT_HEIGHT = 480;
 const SPOTLIGHT_TOP_RATIO = 0.22;
 const SPOTLIGHT_CLASS = 'simple-taskbar-spotlight';
+const SPOTLIGHT_IDLE_CLASS = 'simple-taskbar-spotlight-idle';
+const BLUR_MY_SHELL_SURFACE_CLASSES = ['bms-popup-blur-target', 'bms-redraw-blur-instant'];
 const BLURRED_CLASS =
     'simple-taskbar-windows-start-blurred';
 const BLUR_MY_SHELL_POPUP_CLASSES = [
@@ -499,6 +503,8 @@ export class StartMenuController {
         this._spotlightAnchor = new St.Widget({width: 0, height: 0, opacity: 0});
         Main.uiGroup.add_child(this._spotlightAnchor);
         this._menu.actor.add_style_class_name(SPOTLIGHT_CLASS);
+        for (const styleClass of BLUR_MY_SHELL_SURFACE_CLASSES)
+            this._menu.box.add_style_class_name(styleClass);
         this._header.hide();
         this._footerController.actor.hide();
         this._body.hide();
@@ -553,7 +559,9 @@ export class StartMenuController {
         else
             this._menu.actor.remove_style_class_name(BLURRED_CLASS);
         if (this._blurMyShellOwnsTransparency()) {
-            this._menu.box.set_style(this._blurMyShellCornerStyle());
+            this._menu.box.set_style(this._spotlight && blurMyShellFollowsPopupRadius()
+                ? null
+                : this._blurMyShellCornerStyle());
             return;
         }
 
@@ -1349,6 +1357,7 @@ export class StartMenuController {
         const height = this._body.visible
             ? Math.round(Math.min(SPOTLIGHT_HEIGHT, available))
             : 0;
+        setStyleClass(this._menu.actor, SPOTLIGHT_IDLE_CLASS, !this._body.visible);
         this._setRootSize(width, height);
     }
 

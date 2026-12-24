@@ -2864,23 +2864,56 @@ StEntry.simple-taskbar-windows-start-search.simple-taskbar-windows-start-search-
 }
 
 .simple-taskbar-windows-start-menu.simple-taskbar-spotlight .popup-menu-content {
-    border-radius: 16px;
+    border-radius: 24px;
 }
 
-.simple-taskbar-spotlight .simple-taskbar-windows-start-search {
-    height: 48px;
-    margin: 10px;
+.simple-taskbar-windows-start-menu.simple-taskbar-spotlight.simple-taskbar-spotlight-idle .popup-menu-content {
+    border-radius: 999px;
+}
+
+.simple-taskbar-windows-start-dark.simple-taskbar-windows-start-blurred.simple-taskbar-spotlight .popup-menu-content {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(48, 48, 56, 0.46);
+    background-gradient-end: rgba(26, 26, 32, 0.58);
+}
+
+.simple-taskbar-windows-start-light.simple-taskbar-windows-start-blurred.simple-taskbar-spotlight .popup-menu-content {
+    border: 1px solid rgba(255, 255, 255, 0.70);
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(255, 255, 255, 0.74);
+    background-gradient-end: rgba(240, 248, 255, 0.46);
+}
+
+.simple-taskbar-spotlight .popup-menu-content StEntry.simple-taskbar-windows-start-search,
+.simple-taskbar-spotlight .popup-menu-content StEntry.simple-taskbar-windows-start-search:focus {
+    height: 56px;
+    margin: 4px 10px;
     padding: 0 14px;
-    border-radius: 11px;
-    font-size: 18px;
+    font-size: 22px;
+    border-color: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
 }
 
 .simple-taskbar-spotlight .simple-taskbar-windows-start-search-icon {
-    icon-size: 20px;
+    icon-size: 22px;
 }
 
 .simple-taskbar-spotlight .simple-taskbar-windows-start-scroll {
-    padding: 0 10px 10px;
+    padding: 4px 12px 14px;
+}
+
+.simple-taskbar-windows-start-dark.simple-taskbar-spotlight .simple-taskbar-windows-start-scroll {
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.simple-taskbar-windows-start-light.simple-taskbar-spotlight .simple-taskbar-windows-start-scroll {
+    border-top: 1px solid rgba(30, 40, 56, 0.10);
+}
+
+.simple-taskbar-windows-start-shell.simple-taskbar-spotlight .simple-taskbar-windows-start-scroll {
+    border-top: 1px solid rgba(128, 128, 128, 0.18);
 }
 
 .simple-taskbar-spotlight .simple-taskbar-windows-start-section-heading {
