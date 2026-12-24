@@ -568,15 +568,10 @@ export class StartMenuController {
         const theme = this._effectiveTheme();
         const light = theme === 'light' ||
             (theme === 'shell' && shellMenusUseLightTheme());
-        const gradientStart = light ? '249, 250, 253' : '42, 42, 47';
-        const gradientEnd = light ? '230, 234, 242' : '30, 30, 34';
+        const surface = light ? '243, 243, 243' : '32, 32, 32';
         this._menu.box.set_style(
-            'background: transparent; ' +
-            'background-gradient-direction: vertical; ' +
-            `background-gradient-start: rgba(${gradientStart}, ` +
-                `${opacity.toFixed(2)}); ` +
-            `background-gradient-end: rgba(${gradientEnd}, ` +
-                `${opacity.toFixed(2)});`
+            'background-gradient-direction: none; ' +
+            `background-color: rgba(${surface}, ${opacity.toFixed(2)});`
         );
     }
 

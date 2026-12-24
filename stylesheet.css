@@ -1212,11 +1212,9 @@
 }
 
 .simple-taskbar-windows-start-menu.simple-taskbar-windows-start-dark .popup-menu-content {
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 12px;
-    background-gradient-direction: vertical;
-    background-gradient-start: rgba(42, 42, 47, 0.98);
-    background-gradient-end: rgba(30, 30, 34, 0.98);
+    background-color: rgba(32, 32, 32, 0.98);
     box-shadow: none;
 }
 
@@ -1225,15 +1223,15 @@
 }
 
 .simple-taskbar-windows-start-search {
-    height: 36px;
+    height: 40px;
     margin: 22px 28px 10px;
-    padding: 0 12px;
-    border-radius: 7px;
+    padding: 0 16px;
+    border-radius: 999px;
 }
 
 .simple-taskbar-windows-start-dark .simple-taskbar-windows-start-search {
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background-color: rgba(18, 18, 21, 0.76) !important;
+    border: 1px solid transparent;
+    background-color: rgba(255, 255, 255, 0.08) !important;
     color: #f6f6f6 !important;
     caret-color: #f6f6f6;
     selection-background-color: #3479b9;
@@ -1241,7 +1239,7 @@
 }
 
 .simple-taskbar-windows-start-dark .simple-taskbar-windows-start-search:focus {
-    border-color: rgba(96, 174, 247, 0.78);
+    background-color: rgba(255, 255, 255, 0.13) !important;
 }
 
 StEntry.simple-taskbar-windows-start-search.simple-taskbar-windows-start-search-passive:focus {
@@ -1249,7 +1247,7 @@ StEntry.simple-taskbar-windows-start-search.simple-taskbar-windows-start-search-
 }
 
 .simple-taskbar-windows-start-dark .simple-taskbar-windows-start-search-passive:focus {
-    border-color: rgba(255, 255, 255, 0.14) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 .simple-taskbar-windows-start-search-icon {
@@ -1610,8 +1608,8 @@ StEntry.simple-taskbar-windows-start-search.simple-taskbar-windows-start-search-
 }
 
 .simple-taskbar-windows-start-dark .simple-taskbar-windows-start-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    background-color: rgba(24, 24, 27, 0.98);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(26, 26, 26, 0.98);
 }
 
 .simple-taskbar-windows-start-footer-button,
@@ -1634,11 +1632,9 @@ StEntry.simple-taskbar-windows-start-search.simple-taskbar-windows-start-search-
 }
 
 .simple-taskbar-windows-start-menu.simple-taskbar-windows-start-light .popup-menu-content {
-    border: 1px solid rgba(20, 28, 42, 0.18);
+    border: 1px solid rgba(0, 0, 0, 0.10);
     border-radius: 12px;
-    background-gradient-direction: vertical;
-    background-gradient-start: rgba(249, 250, 253, 0.98);
-    background-gradient-end: rgba(230, 234, 242, 0.98);
+    background-color: rgba(243, 243, 243, 0.98);
     box-shadow: none;
 }
 
@@ -1652,8 +1648,8 @@ StEntry.simple-taskbar-windows-start-search.simple-taskbar-windows-start-search-
 }
 
 .simple-taskbar-windows-start-light .simple-taskbar-windows-start-search {
-    border: 1px solid rgba(30, 40, 56, 0.18);
-    background-color: rgba(255, 255, 255, 0.82) !important;
+    border: 1px solid transparent;
+    background-color: rgba(255, 255, 255, 0.90) !important;
     color: #18191b !important;
     caret-color: #18191b;
     selection-background-color: #8bc5f5;
@@ -1661,11 +1657,11 @@ StEntry.simple-taskbar-windows-start-search.simple-taskbar-windows-start-search-
 }
 
 .simple-taskbar-windows-start-light .simple-taskbar-windows-start-search:focus {
-    border-color: rgba(24, 119, 201, 0.72);
+    background-color: rgb(255, 255, 255) !important;
 }
 
 .simple-taskbar-windows-start-light .simple-taskbar-windows-start-search-passive:focus {
-    border-color: rgba(30, 40, 56, 0.18) !important;
+    background-color: rgba(255, 255, 255, 0.90) !important;
 }
 
 .simple-taskbar-windows-start-light .simple-taskbar-windows-start-search-icon {
@@ -1733,8 +1729,8 @@ StEntry.simple-taskbar-windows-start-search.simple-taskbar-windows-start-search-
 }
 
 .simple-taskbar-windows-start-light .simple-taskbar-windows-start-footer {
-    border-top: 1px solid rgba(30, 40, 56, 0.14);
-    background-color: rgb(224, 229, 238);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    background-color: rgb(235, 235, 235);
 }
 
 .simple-taskbar-windows-start-context.simple-taskbar-windows-start-light .popup-menu-content {
