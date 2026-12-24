@@ -443,6 +443,23 @@ export class OverviewIntegration {
             }
         );
         this._injectionManager.overrideMethod(
+            Object.getPrototypeOf(controls.layout_manager),
+            '_computeWorkspacesBoxForState',
+            originalCompute => function (...args) {
+                const thumbnails = this._workspacesThumbnails;
+                if (!thumbnails.visible || extensionIsActive(V_SHELL_UUID))
+                    return originalCompute.apply(this, args);
+
+                const [state, box, searchHeight, dashHeight, , spacing] = args;
+                const [preferredHeight] = thumbnails.get_preferred_height(box.get_width());
+                const drawnHeight = Math.min(
+                    preferredHeight * thumbnails.expandFraction,
+                    this._workAreaBox.get_height() * thumbnails.maxThumbnailScale
+                );
+                return originalCompute.call(this, state, box, searchHeight, dashHeight, drawnHeight, spacing);
+            }
+        );
+        this._injectionManager.overrideMethod(
             SecondaryMonitorDisplay.prototype,
             'vfunc_allocate',
             originalAllocate => function (box) {
