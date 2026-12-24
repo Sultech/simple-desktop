@@ -887,7 +887,10 @@ export class TrayOverflowController {
         );
         indicator.connectObject(
             'notify::visible',
-            () => this._queueRelayout(),
+            () => {
+                this._queueRelayout();
+                this._queueRescan();
+            },
             'notify::hover',
             () => setStylePseudoClass(cell, 'hover', indicator.hover),
             this
