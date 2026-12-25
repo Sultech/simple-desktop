@@ -34,6 +34,7 @@ const TRAY_INDICATOR_STYLE =
 const SHELL_VERSION = parseInt(Config.PACKAGE_VERSION);
 const VISIBLE_ICONS_KEY = 'tray-overflow-visible-icons';
 const SNAP_BACK_ANIMATION_TIME = 200;
+const ARROW_SPIN_ANIMATION_TIME = 200;
 
 export class TrayOverflowController {
     constructor(settings) {
@@ -84,6 +85,7 @@ export class TrayOverflowController {
         this._menuManager.addMenu(this._menu);
 
         this._menu.connectObject('open-state-changed', (_menu, open) => {
+            this._spinArrow(open);
             if (open) {
                 this._button.add_style_pseudo_class('active');
                 this._syncTheme();
@@ -312,6 +314,7 @@ export class TrayOverflowController {
             icon_name: 'pan-up-symbolic',
             style_class: 'system-status-icon',
         });
+        this._icon.set_pivot_point(0.5, 0.5);
         this._button.add_child(this._icon);
         this._button.connect('button-press-event', () => {
             togglePopupMenu(this._menu, this._button, dynamicTaskbarEnabled(this._settings));
@@ -323,6 +326,14 @@ export class TrayOverflowController {
             0,
             this._settings.get_string('tray-overflow-position')
         );
+    }
+
+    _spinArrow(open) {
+        this._icon.ease({
+            rotation_angle_z: open ? 180 : 0,
+            duration: ARROW_SPIN_ANIMATION_TIME,
+            mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+        });
     }
 
     _overrideOutsideClicks() {
