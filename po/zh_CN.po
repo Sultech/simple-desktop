@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simple-taskbar 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 23:22+0000\n"
+"POT-Creation-Date: 2026-12-24 23:59+0000\n"
 "PO-Revision-Date: 2026-08-08 22:01+0800\n"
 "Last-Translator: adogecheems <adogecheems@outlook.com>\n"
 "Language-Team: Chinese (simplified) <master@mmoe.work>\n"
@@ -1760,93 +1760,101 @@ msgstr "视频"
 msgid "Add the Videos folder"
 msgstr "添加视频文件夹"
 
-#: src/prefs/locationsGroup.js:44 src/prefs/locationsPreview.js:84
+#: src/prefs/locationsGroup.js:20
+msgid "Projects"
+msgstr "项目"
+
+#: src/prefs/locationsGroup.js:20
+msgid "Add the Projects folder"
+msgstr "添加项目文件夹"
+
+#: src/prefs/locationsGroup.js:45 src/prefs/locationsPreview.js:84
 #: src/locations/locationsController.js:360
 msgid "Trash"
 msgstr "回收站"
 
-#: src/prefs/locationsGroup.js:50
+#: src/prefs/locationsGroup.js:51
 msgid "Drives and Volumes"
 msgstr "驱动器和卷"
 
-#: src/prefs/locationsGroup.js:57
+#: src/prefs/locationsGroup.js:58
 msgid "Only Mounted Drives"
 msgstr "仅已挂载的驱动器"
 
-#: src/prefs/locationsGroup.js:58
+#: src/prefs/locationsGroup.js:59
 msgid "Hide drives that are connected but not mounted"
 msgstr "隐藏已连接但未挂载的驱动器"
 
-#: src/prefs/locationsGroup.js:64
+#: src/prefs/locationsGroup.js:65
 msgid "Include Network Volumes"
 msgstr "包含网络卷"
 
-#: src/prefs/locationsGroup.js:65
+#: src/prefs/locationsGroup.js:66
 msgid "Include network-mounted locations"
 msgstr "包含网络挂载的位置"
 
-#: src/prefs/locationsGroup.js:87
+#: src/prefs/locationsGroup.js:88
 msgid "Show Locations"
 msgstr "显示位置"
 
-#: src/prefs/locationsGroup.js:94
+#: src/prefs/locationsGroup.js:95
 msgid "Show Location Separator"
 msgstr "显示位置分隔线"
 
-#: src/prefs/locationsGroup.js:95
+#: src/prefs/locationsGroup.js:96
 msgid "Show a line between applications and locations"
 msgstr "在应用和位置之间显示分隔线"
 
-#: src/prefs/locationsGroup.js:100
+#: src/prefs/locationsGroup.js:101
 msgid "Show Minimized Window Previews"
 msgstr "显示最小化窗口预览"
 
-#: src/prefs/locationsGroup.js:101
+#: src/prefs/locationsGroup.js:102
 msgid "Show clickable window thumbnails before folders, drives, and Trash"
 msgstr "在文件夹、驱动器和回收站之前显示可点击的窗口缩略图"
 
-#: src/prefs/locationsGroup.js:105
+#: src/prefs/locationsGroup.js:106
 msgid "Items"
 msgstr "项目"
 
-#: src/prefs/locationsGroup.js:129
+#: src/prefs/locationsGroup.js:130
 msgid "Taskbar Locations"
 msgstr "任务栏位置"
 
-#: src/prefs/locationsGroup.js:130
+#: src/prefs/locationsGroup.js:131
 msgid ""
 "Choose which folders, drives, and Trash appear with taskbar applications"
 msgstr "选择要与任务栏应用一起显示的文件夹、驱动器和回收站"
 
-#: src/prefs/locationsGroup.js:131
+#: src/prefs/locationsGroup.js:132
 msgid "Display selected locations after taskbar applications"
 msgstr "在任务栏应用之后显示选定的位置"
 
-#: src/prefs/locationsGroup.js:132
+#: src/prefs/locationsGroup.js:133
 msgid "Add the Trash to the taskbar"
 msgstr "将回收站添加到任务栏"
 
-#: src/prefs/locationsGroup.js:133
+#: src/prefs/locationsGroup.js:134
 msgid "Add mounted or connected drives to the taskbar"
 msgstr "将已挂载或已连接的驱动器添加到任务栏"
 
-#: src/prefs/locationsGroup.js:137
+#: src/prefs/locationsGroup.js:138
 msgid "Dock Locations"
 msgstr "Dock 位置"
 
-#: src/prefs/locationsGroup.js:138
+#: src/prefs/locationsGroup.js:139
 msgid "Choose which folders, drives, and Trash appear with Dock applications"
 msgstr "选择要与 Dock 应用一起显示的文件夹、驱动器和回收站"
 
-#: src/prefs/locationsGroup.js:139
+#: src/prefs/locationsGroup.js:140
 msgid "Display selected locations after Dock applications"
 msgstr "在 Dock 应用之后显示选定的位置"
 
-#: src/prefs/locationsGroup.js:140
+#: src/prefs/locationsGroup.js:141
 msgid "Add the Trash to the Dock"
 msgstr "将回收站添加到 Dock"
 
-#: src/prefs/locationsGroup.js:141
+#: src/prefs/locationsGroup.js:142
 msgid "Add mounted or connected drives to the Dock"
 msgstr "将已挂载或已连接的驱动器添加到 Dock"
 

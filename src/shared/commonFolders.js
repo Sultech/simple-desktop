@@ -11,7 +11,8 @@ export const COMMON_FOLDERS = Object.freeze([
     {id: 'music', name: 'Music', iconName: 'folder-music', directory: GLib.UserDirectory.DIRECTORY_MUSIC},
     {id: 'pictures', name: 'Pictures', iconName: 'folder-pictures', directory: GLib.UserDirectory.DIRECTORY_PICTURES},
     {id: 'videos', name: 'Videos', iconName: 'folder-videos', directory: GLib.UserDirectory.DIRECTORY_VIDEOS},
-].map(folder => Object.freeze(folder)));
+    {id: 'projects', name: 'Projects', iconName: 'folder-projects', directory: GLib.UserDirectory.DIRECTORY_PROJECTS},
+].filter(folder => folder.directory !== undefined).map(folder => Object.freeze(folder)));
 
 export function commonFolderKey(folder, prefix) {
     return `${prefix}-show-${folder.id}`;

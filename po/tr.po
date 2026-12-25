@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simple-taskbar 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 23:22+0000\n"
+"POT-Creation-Date: 2026-12-24 23:59+0000\n"
 "PO-Revision-Date: 2026-11-01 12:00+0300\n"
 "Last-Translator: resittv55 <250952342+resittv55@users.noreply.github.com>\n"
 "Language-Team: Turkish\n"
@@ -1593,7 +1593,8 @@ msgstr "Ekran Kenarına Yasla"
 #: src/prefs/panelShapeRows.js:409
 msgid ""
 "Close the floating gap and stretch full-length layouts to the screen edge"
-msgstr "Yüzen boşluğu kapat ve tam uzunluktaki düzenleri ekran kenarına kadar uzat"
+msgstr ""
+"Yüzen boşluğu kapat ve tam uzunluktaki düzenleri ekran kenarına kadar uzat"
 
 #: src/prefs/panelShapeRows.js:413
 msgid "Windows to Snap For"
@@ -1803,99 +1804,107 @@ msgstr "Videolar"
 msgid "Add the Videos folder"
 msgstr "Videolar klasörünü ekle"
 
-#: src/prefs/locationsGroup.js:44 src/prefs/locationsPreview.js:84
+#: src/prefs/locationsGroup.js:20
+msgid "Projects"
+msgstr "Projeler"
+
+#: src/prefs/locationsGroup.js:20
+msgid "Add the Projects folder"
+msgstr "Projeler klasörünü ekle"
+
+#: src/prefs/locationsGroup.js:45 src/prefs/locationsPreview.js:84
 #: src/locations/locationsController.js:360
 msgid "Trash"
 msgstr "Çöp Kutusu"
 
-#: src/prefs/locationsGroup.js:50
+#: src/prefs/locationsGroup.js:51
 msgid "Drives and Volumes"
 msgstr "Sürücüler ve Birimler"
 
-#: src/prefs/locationsGroup.js:57
+#: src/prefs/locationsGroup.js:58
 msgid "Only Mounted Drives"
 msgstr "Yalnızca Bağlı Sürücüler"
 
-#: src/prefs/locationsGroup.js:58
+#: src/prefs/locationsGroup.js:59
 msgid "Hide drives that are connected but not mounted"
 msgstr "Takılı olan ancak bağlanmamış sürücüleri gizle"
 
-#: src/prefs/locationsGroup.js:64
+#: src/prefs/locationsGroup.js:65
 msgid "Include Network Volumes"
 msgstr "Ağ Birimlerini Dahil Et"
 
-#: src/prefs/locationsGroup.js:65
+#: src/prefs/locationsGroup.js:66
 msgid "Include network-mounted locations"
 msgstr "Ağ üzerinden bağlanmış konumları dahil et"
 
-#: src/prefs/locationsGroup.js:87
+#: src/prefs/locationsGroup.js:88
 msgid "Show Locations"
 msgstr "Konumları Göster"
 
-#: src/prefs/locationsGroup.js:94
+#: src/prefs/locationsGroup.js:95
 msgid "Show Location Separator"
 msgstr "Konum Ayırıcısını Göster"
 
-#: src/prefs/locationsGroup.js:95
+#: src/prefs/locationsGroup.js:96
 msgid "Show a line between applications and locations"
 msgstr "Uygulamalar ile konumlar arasında bir çizgi göster"
 
-#: src/prefs/locationsGroup.js:100
+#: src/prefs/locationsGroup.js:101
 msgid "Show Minimized Window Previews"
 msgstr "Küçültülmüş Pencere Önizlemelerini Göster"
 
-#: src/prefs/locationsGroup.js:101
+#: src/prefs/locationsGroup.js:102
 msgid "Show clickable window thumbnails before folders, drives, and Trash"
 msgstr ""
 "Klasörler, sürücüler ve Çöp Kutusu'ndan önce tıklanabilir pencere küçük "
 "resimleri göster"
 
-#: src/prefs/locationsGroup.js:105
+#: src/prefs/locationsGroup.js:106
 msgid "Items"
 msgstr "Öğeler"
 
-#: src/prefs/locationsGroup.js:129
+#: src/prefs/locationsGroup.js:130
 msgid "Taskbar Locations"
 msgstr "Görev Çubuğu Konumları"
 
-#: src/prefs/locationsGroup.js:130
+#: src/prefs/locationsGroup.js:131
 msgid ""
 "Choose which folders, drives, and Trash appear with taskbar applications"
 msgstr ""
 "Görev çubuğu uygulamalarıyla hangi klasörlerin, sürücülerin ve Çöp "
 "Kutusu'nun görüneceğini seç"
 
-#: src/prefs/locationsGroup.js:131
+#: src/prefs/locationsGroup.js:132
 msgid "Display selected locations after taskbar applications"
 msgstr "Seçilen konumları görev çubuğu uygulamalarından sonra göster"
 
-#: src/prefs/locationsGroup.js:132
+#: src/prefs/locationsGroup.js:133
 msgid "Add the Trash to the taskbar"
 msgstr "Çöp Kutusu'nu görev çubuğuna ekle"
 
-#: src/prefs/locationsGroup.js:133
+#: src/prefs/locationsGroup.js:134
 msgid "Add mounted or connected drives to the taskbar"
 msgstr "Takılı veya bağlanmış sürücüleri görev çubuğuna ekle"
 
-#: src/prefs/locationsGroup.js:137
+#: src/prefs/locationsGroup.js:138
 msgid "Dock Locations"
 msgstr "Dock Konumları"
 
-#: src/prefs/locationsGroup.js:138
+#: src/prefs/locationsGroup.js:139
 msgid "Choose which folders, drives, and Trash appear with Dock applications"
 msgstr ""
 "Dock uygulamalarıyla hangi klasörlerin, sürücülerin ve Çöp Kutusu'nun "
 "görüneceğini seç"
 
-#: src/prefs/locationsGroup.js:139
+#: src/prefs/locationsGroup.js:140
 msgid "Display selected locations after Dock applications"
 msgstr "Seçilen konumları Dock uygulamalarından sonra göster"
 
-#: src/prefs/locationsGroup.js:140
+#: src/prefs/locationsGroup.js:141
 msgid "Add the Trash to the Dock"
 msgstr "Çöp Kutusu'nu Dock'a ekle"
 
-#: src/prefs/locationsGroup.js:141
+#: src/prefs/locationsGroup.js:142
 msgid "Add mounted or connected drives to the Dock"
 msgstr "Takılı veya bağlanmış sürücüleri Dock'a ekle"
 

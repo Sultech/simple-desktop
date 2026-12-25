@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: simple-taskbar 1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 23:22+0000\n"
+"POT-Creation-Date: 2026-12-24 23:59+0000\n"
 "PO-Revision-Date: 2026-12-08 22:00+0000\n"
 "Last-Translator: sultech\n"
 "Language-Team: Chinese (Traditional)\n"
@@ -1760,93 +1760,101 @@ msgstr "影片"
 msgid "Add the Videos folder"
 msgstr "新增影片資料夾"
 
-#: src/prefs/locationsGroup.js:44 src/prefs/locationsPreview.js:84
+#: src/prefs/locationsGroup.js:20
+msgid "Projects"
+msgstr "專案"
+
+#: src/prefs/locationsGroup.js:20
+msgid "Add the Projects folder"
+msgstr "新增專案資料夾"
+
+#: src/prefs/locationsGroup.js:45 src/prefs/locationsPreview.js:84
 #: src/locations/locationsController.js:360
 msgid "Trash"
 msgstr "垃圾桶"
 
-#: src/prefs/locationsGroup.js:50
+#: src/prefs/locationsGroup.js:51
 msgid "Drives and Volumes"
 msgstr "磁碟和儲存區"
 
-#: src/prefs/locationsGroup.js:57
+#: src/prefs/locationsGroup.js:58
 msgid "Only Mounted Drives"
 msgstr "僅已掛載的磁碟"
 
-#: src/prefs/locationsGroup.js:58
+#: src/prefs/locationsGroup.js:59
 msgid "Hide drives that are connected but not mounted"
 msgstr "隱藏已連線但未掛載的磁碟"
 
-#: src/prefs/locationsGroup.js:64
+#: src/prefs/locationsGroup.js:65
 msgid "Include Network Volumes"
 msgstr "包含網路儲存區"
 
-#: src/prefs/locationsGroup.js:65
+#: src/prefs/locationsGroup.js:66
 msgid "Include network-mounted locations"
 msgstr "包含網路掛載的位置"
 
-#: src/prefs/locationsGroup.js:87
+#: src/prefs/locationsGroup.js:88
 msgid "Show Locations"
 msgstr "顯示位置"
 
-#: src/prefs/locationsGroup.js:94
+#: src/prefs/locationsGroup.js:95
 msgid "Show Location Separator"
 msgstr "顯示位置分隔線"
 
-#: src/prefs/locationsGroup.js:95
+#: src/prefs/locationsGroup.js:96
 msgid "Show a line between applications and locations"
 msgstr "在應用和位置之間顯示分隔線"
 
-#: src/prefs/locationsGroup.js:100
+#: src/prefs/locationsGroup.js:101
 msgid "Show Minimized Window Previews"
 msgstr "顯示最小化視窗預覽"
 
-#: src/prefs/locationsGroup.js:101
+#: src/prefs/locationsGroup.js:102
 msgid "Show clickable window thumbnails before folders, drives, and Trash"
 msgstr "在資料夾、磁碟和垃圾桶之前顯示可點選的視窗縮圖"
 
-#: src/prefs/locationsGroup.js:105
+#: src/prefs/locationsGroup.js:106
 msgid "Items"
 msgstr "項目"
 
-#: src/prefs/locationsGroup.js:129
+#: src/prefs/locationsGroup.js:130
 msgid "Taskbar Locations"
 msgstr "工作列位置"
 
-#: src/prefs/locationsGroup.js:130
+#: src/prefs/locationsGroup.js:131
 msgid ""
 "Choose which folders, drives, and Trash appear with taskbar applications"
 msgstr "選擇要與工作列應用一起顯示的資料夾、磁碟和垃圾桶"
 
-#: src/prefs/locationsGroup.js:131
+#: src/prefs/locationsGroup.js:132
 msgid "Display selected locations after taskbar applications"
 msgstr "在工作列應用之後顯示選定的位置"
 
-#: src/prefs/locationsGroup.js:132
+#: src/prefs/locationsGroup.js:133
 msgid "Add the Trash to the taskbar"
 msgstr "將垃圾桶新增到工作列"
 
-#: src/prefs/locationsGroup.js:133
+#: src/prefs/locationsGroup.js:134
 msgid "Add mounted or connected drives to the taskbar"
 msgstr "將已掛載或已連線的磁碟新增到工作列"
 
-#: src/prefs/locationsGroup.js:137
+#: src/prefs/locationsGroup.js:138
 msgid "Dock Locations"
 msgstr "Dock 位置"
 
-#: src/prefs/locationsGroup.js:138
+#: src/prefs/locationsGroup.js:139
 msgid "Choose which folders, drives, and Trash appear with Dock applications"
 msgstr "選擇要與 Dock 應用一起顯示的資料夾、磁碟和垃圾桶"
 
-#: src/prefs/locationsGroup.js:139
+#: src/prefs/locationsGroup.js:140
 msgid "Display selected locations after Dock applications"
 msgstr "在 Dock 應用之後顯示選定的位置"
 
-#: src/prefs/locationsGroup.js:140
+#: src/prefs/locationsGroup.js:141
 msgid "Add the Trash to the Dock"
 msgstr "將垃圾桶新增到 Dock"
 
-#: src/prefs/locationsGroup.js:141
+#: src/prefs/locationsGroup.js:142
 msgid "Add mounted or connected drives to the Dock"
 msgstr "將已掛載或已連線的磁碟新增到 Dock"
 

@@ -17,6 +17,7 @@ function commonFolderLabels() {
         music: [_('Music'), _('Add the Music folder')],
         pictures: [_('Pictures'), _('Add the Pictures folder')],
         videos: [_('Videos'), _('Add the Videos folder')],
+        projects: [_('Projects'), _('Add the Projects folder')],
     };
 }
 

@@ -646,6 +646,10 @@
       <default>false</default>
       <summary>Show the Videos folder</summary>
     </key>
+    <key name="locations-show-projects" type="b">
+      <default>false</default>
+      <summary>Show the Projects folder</summary>
+    </key>
     <key name="taskbar-dynamic" type="b">
       <default>false</default>
       <summary>Size the taskbar dynamically to its contents</summary>
@@ -1234,6 +1238,10 @@
     <key name="start-menu-show-videos" type="b">
       <default>false</default>
       <summary>Show the Videos folder in the Start Menu</summary>
+    </key>
+    <key name="start-menu-show-projects" type="b">
+      <default>false</default>
+      <summary>Show the Projects folder in the Start Menu</summary>
     </key>
     <key name="start-menu-context-menu-enabled" type="b">
       <default>true</default>
