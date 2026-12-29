@@ -9,6 +9,8 @@ import Gtk from 'gi://Gtk';
 import {rgb, roundedRectangle, roundedSegment, setColor} from './choiceCards.js';
 
 const SLIDER_WIDTH = 160;
+// The narrowest a slider gets where the window is too narrow for the row.
+const SLIDER_MIN_WIDTH = 64;
 const SLIDER_HEIGHT = 38;
 const TRACK_PADDING = 6;
 const TRACK_HEIGHT = 12;
@@ -36,9 +38,33 @@ function doubleValue(value) {
 const SliderArea = GObject.registerClass({
     Implements: [Gtk.AccessibleRange],
 }, class SliderArea extends Gtk.DrawingArea {
-    constructor({setCurrentValue, ...params}) {
+    constructor({setCurrentValue, width, ...params}) {
         super(params);
         this._setCurrentValue = setCurrentValue;
+        this._width = width;
+        // Hover, focus and insensitivity change the drawing: redraw on a
+        // state change, but only while realized. A window closed while
+        // another one had the focus leaves its rows to the garbage
+        // collector, and GTK changes their state while it frees them: a JS
+        // vfunc or handler called then logged a Gjs-CRITICAL for each
+        // slider (A15). An unrealized slider draws afresh when shown.
+        this._stateChangedId = 0;
+        this.connect('realize', () => {
+            this._stateChangedId ||= this.connect('state-flags-changed', () => this.queue_draw());
+        });
+        this.connect('unrealize', () => {
+            if (this._stateChangedId)
+                this.disconnect(this._stateChangedId);
+            this._stateChangedId = 0;
+        });
+    }
+
+    // As wide as asked for while the row has room, narrower before the
+    // row overflows the window.
+    vfunc_measure(orientation, forSize) {
+        if (orientation === Gtk.Orientation.HORIZONTAL)
+            return [Math.min(SLIDER_MIN_WIDTH, this._width), this._width, -1, -1];
+        return super.vfunc_measure(orientation, forSize);
     }
 
     vfunc_set_current_value(value) {
@@ -46,13 +72,9 @@ const SliderArea = GObject.registerClass({
         return true;
     }
 
-    vfunc_state_flags_changed(previousFlags) {
-        super.vfunc_state_flags_changed(previousFlags);
-        this.queue_draw();
-    }
 });
 
-export const SliderRow = GObject.registerClass(
+const SliderRow = GObject.registerClass(
 class SliderRow extends Adw.ActionRow {
     constructor({title, subtitle = '', lower, upper, step = 1, digits = 0, unit = '', format = null, width = SLIDER_WIDTH, curve = 1}) {
         super({title, subtitle});
@@ -80,7 +102,7 @@ class SliderRow extends Adw.ActionRow {
 
         this._area = new SliderArea({
             setCurrentValue: value => this._adjustment.set_value(this._snap(value)),
-            content_width: width,
+            width,
             content_height: SLIDER_HEIGHT,
             valign: Gtk.Align.CENTER,
             focusable: true,
@@ -333,23 +355,52 @@ export function addSliderRow(group, settings, {
     lower,
     upper,
     step = 1,
+    digits = 0,
     unit = 'px',
     format = null,
     curve = 1,
+    invertFrom = null,
+    scale = 1,
     addRow = row => group.add(row),
     getBounds = null,
     boundsChangedKeys = [],
+    endValue = null,
 }, connectSettings) {
-    const row = createSliderRow({title, subtitle, lower, upper, step, unit, format, curve}, connectSettings);
+    // invertFrom: the key stores an opacity out of this maximum while the slider shows 100% - it (transparency).
+    // scale: the slider shows the stored value times this factor; lower, upper and step are slider values.
+    // endValue: a stored value outside lower..upper, like 0 for Until focused, at the right end one step past
+    // upper (not with invertFrom or scale).
+    const flip = value => invertFrom === null ? value : invertFrom - value;
+    const endPosition = endValue === null ? null : upper + step;
+    const row = createSliderRow({
+        title,
+        subtitle,
+        lower: flip(invertFrom === null ? lower : upper),
+        upper: endPosition ?? flip(invertFrom === null ? upper : lower),
+        step,
+        digits,
+        unit,
+        format,
+        curve,
+    }, connectSettings);
+    const stored = () => digits > 0 ? settings.get_double(key) : settings.get_int(key);
+    const read = () => endPosition !== null && stored() === endValue ? endPosition : flip(stored()) * scale;
     let syncing = false;
-    row.set_value(settings.get_int(key));
+    row.set_value(read());
     row.get_adjustment().connect('value-changed', () => {
-        const value = Math.round(row.get_value());
-        if (!syncing && settings.get_int(key) !== value)
+        const shown = row.get_value() / scale;
+        const value = endPosition !== null && shown > upper ? endValue
+            : flip(digits > 0 ? shown : Math.round(shown));
+        if (syncing || stored() === value)
+            return;
+
+        if (digits > 0)
+            settings.set_double(key, value);
+        else
             settings.set_int(key, value);
     });
     connectSettings(settings, `changed::${key}`, () => {
-        const value = settings.get_int(key);
+        const value = read();
         if (row.get_value() === value)
             return;
 
