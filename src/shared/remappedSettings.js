@@ -37,6 +37,11 @@ export class RemappedSettings {
         return remapped;
     }
 
+    // Whether a style sets the setting now (routedSettings.js:styled).
+    styled(key) {
+        return this._settings.styled?.(this._settingKey(key)) ?? false;
+    }
+
     get_boolean(key) {
         return this._settings.get_boolean(this._settingKey(key));
     }
@@ -47,6 +52,10 @@ export class RemappedSettings {
 
     get_int(key) {
         return this._settings.get_int(this._settingKey(key));
+    }
+
+    get_double(key) {
+        return this._settings.get_double(this._settingKey(key));
     }
 
     get_strv(key) {
