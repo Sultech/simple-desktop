@@ -38,6 +38,7 @@ if ! command -v glib-compile-schemas >/dev/null 2>&1; then
     exit 1
 fi
 
+python3 "$SOURCE_DIR/tools/generate-schemas.py" "$SOURCE_DIR/schemas"
 glib-compile-schemas "$SOURCE_DIR/schemas"
 
 mkdir -p "$EXTENSIONS_DIR"

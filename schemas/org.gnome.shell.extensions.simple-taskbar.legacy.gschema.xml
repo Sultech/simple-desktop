@@ -88,6 +88,15 @@
     <key name="default-panel-window-classic-focus-highlight" type="b"><default>false</default></key>
     <key name="default-panel-window-classic-focus-highlight-dominant" type="b"><default>false</default></key>
     <key name="default-panel-window-classic-focus-highlight-color" type="s"><default>''</default></key>
+    <key name="default-panel-window-glass-highlight-hover-color" type="s"><default>''</default></key>
+    <key name="default-panel-window-glass-highlight-pressed-color" type="s"><default>''</default></key>
+    <key name="default-panel-window-glass-highlight-focus-color" type="s"><default>''</default></key>
+    <key name="default-panel-window-highlight-custom-color-enabled" type="b"><default>false</default></key>
+    <key name="default-panel-window-highlight-color" type="s"><default>''</default></key>
+    <key name="default-panel-window-highlight-gradient-enabled" type="b"><default>false</default></key>
+    <key name="default-panel-window-highlight-gradient-color" type="s"><default>''</default></key>
+    <key name="default-panel-window-highlight-gradient-direction" type="s"><default>''</default></key>
+    <key name="default-panel-window-highlight-transparency" type="i"><default>0</default></key>
     <key name="default-panel-window-classic-focus-highlight-opacity" type="i"><default>0</default></key>
     <key name="default-panel-window-animate-appicon-hover-animation-type" type="s"><default>''</default></key>
     <key name="default-panel-window-animate-appicon-hover-animation-duration" type="a{su}"><default>{}</default></key>

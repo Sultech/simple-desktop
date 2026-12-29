@@ -1,3 +1,6 @@
 dist/
 schemas/gschemas.compiled
+# Written by tools/generate-schemas.py from the .gschema.xml.in sources.
+schemas/org.gnome.shell.extensions.simple-taskbar.dock.gschema.xml
+schemas/org.gnome.shell.extensions.simple-taskbar.default-panel.gschema.xml
 *.shell-extension.zip

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.simple-taskbar.dock"
+          path="/org/gnome/shell/extensions/simple-taskbar/dock/">
+    <key name="dock-mode" type="b">
+      <default>false</default>
+      <summary>Enable Dock mode</summary>
+    </key>
+    <key name="dock-layout-settings" type="a{sv}">
+      <default>{}</default>
+      <summary>Regular Dock layout saved while macOS Dock mode is active</summary>
+    </key>
+    <mirrors prefix="dock-">
+      <mirror of="hide-dash-enabled"><summary>Hide the Overview Dash in Dock mode</summary></mirror>
+      <mirror of="launch-to-desktop-enabled"><summary>Start the session on the desktop instead of the Overview in Dock mode</summary></mirror>
+      <mirror of="panel-item-order" name="dock-item-order"><default>['start-button', 'applications']</default><summary>Dock item order</summary></mirror>
+      <mirror of="taskbar-show-locations" name="dock-show-locations"><default>true</default><summary>Show locations in the Dock</summary></mirror>
+      <mirror of="taskbar-show-minimized-windows" name="dock-show-minimized-windows"><summary>Show minimized window thumbnails before Dock locations</summary></mirror>
+      <mirror of="taskbar-show-trash" name="dock-show-trash"><summary>Show Trash in the Dock</summary></mirror>
+      <mirror of="taskbar-show-mounts" name="dock-show-mounts"><summary>Show drives and volumes in the Dock</summary></mirror>
+      <mirror of="panel-position" name="dock-position"><summary>Dock screen edge</summary></mirror>
+    </mirrors>
+    <key name="dock-mode-initialized" type="b">
+      <default>false</default>
+      <summary>Whether Dock mode defaults have been initialized</summary>
+    </key>
+    <mirrors prefix="dock-">
+      <mirror of="panel-autohide-enabled" name="dock-autohide-enabled"><summary>Hide the Dock until the pointer reaches its screen edge</summary></mirror>
+      <mirror of="panel-stop-windows-enabled" name="dock-stop-windows-enabled"><summary>Stop dragged windows at the Dock instead of letting them slide behind it</summary></mirror>
+      <mirror of="panel-autohide-reveal-mode" name="dock-autohide-reveal-mode"><summary>Whether the pointer reveals the Dock at once or after a delay</summary></mirror>
+      <mirror of="panel-autohide-reveal-fullscreen" name="dock-autohide-reveal-fullscreen"><summary>Allow pointer reveal of the Dock over fullscreen applications</summary></mirror>
+      <mirror of="panel-autohide-reveal-overview" name="dock-autohide-reveal-overview"><summary>Reveal the auto-hidden Dock while the Overview is open</summary></mirror>
+      <mirror of="panel-autohide-reveal-delay" name="dock-autohide-reveal-delay"><summary>How long the pointer must rest on the screen edge before revealing the Dock</summary></mirror>
+      <mirror of="panel-autohide-pressure-threshold" name="dock-autohide-pressure-threshold"><summary>How hard the pointer must push against the edge before revealing the Dock</summary></mirror>
+      <mirror of="panel-autohide-hide-delay" name="dock-autohide-hide-delay"><summary>How long the Dock waits after the pointer leaves before hiding</summary></mirror>
+      <mirror of="panel-dodge-windows-enabled" name="dock-dodge-windows-enabled"><default>true</default><summary>Hide the Dock when selected windows overlap it</summary></mirror>
+      <mirror of="panel-dodge-windows-mode" name="dock-dodge-windows-mode"><summary>Windows that make the Dock hide</summary></mirror>
+      <mirror of="panel-dodge-pointer-reveal-enabled" name="dock-dodge-pointer-reveal-enabled"><summary>Reveal the Dock when the pointer reaches its edge</summary></mirror>
+      <mirror of="edge-reveal-enabled"><summary>Limit Dock reveal to its floating edge</summary></mirror>
+      <mirror of="multi-monitor-panels"><summary>Show the Dock on every connected monitor</summary></mirror>
+      <mirror of="taskbar-max-length" name="dock-max-length"><summary>Maximum Dock length as a percentage of the monitor</summary></mirror>
+    </mirrors>
+    <key name="dock-min-icon-size" type="i">
+      <range min="6" max="256" />
+      <default>32</default>
+      <summary>Minimum application icon size when space is limited</summary>
+    </key>
+    <key name="dock-panel-mode" type="b">
+      <default>false</default>
+      <summary>Extend the Dock to the full monitor edge</summary>
+    </key>
+    <mirrors prefix="dock-">
+      <mirror of="taskbar-floating" name="dock-floating"><default>true</default><summary>Float the Dock away from the screen edge</summary></mirror>
+    </mirrors>
+    <key name="dock-panel-mode-floating" type="b">
+      <default>false</default>
+      <summary>Float the full-width Dock away from the screen edge</summary>
+    </key>
+    <mirrors prefix="dock-">
+      <mirror of="taskbar-floating-gap" name="dock-floating-gap"><summary>Gap between the floating Dock and the screen edge</summary></mirror>
+      <mirror of="taskbar-floating-snap-to-edge" name="dock-floating-snap-to-edge"><summary>Close the floating Dock gap when the windows chosen in dock-floating-snap-mode need it</summary></mirror>
+      <mirror of="taskbar-floating-snap-mode" name="dock-floating-snap-mode"><summary>Windows that snap the floating Dock to the screen edge</summary></mirror>
+      <mirror of="taskbar-floating-window-gap" name="dock-floating-window-gap"><summary>Gap between maximized windows and the floating Dock when snapping is disabled</summary></mirror>
+      <mirror of="taskbar-side-padding" name="dock-side-padding"><summary>Padding inside both ends of the Dock</summary></mirror>
+      <mirror of="taskbar-full-width-side-padding" name="dock-full-width-side-padding"><summary>Padding inside both ends of the full-width Dock</summary></mirror>
+      <mirror of="taskbar-highlight-edge-gap" name="dock-highlight-edge-gap"><summary>Space between the highlight and the edges of the Dock</summary></mirror>
+      <mirror of="panel-height"><default>67</default><summary>Full-width Dock thickness</summary></mirror>
+      <mirror of="panel-height-follow-icon-size"><summary>Derive the full-width Dock thickness from the application icon size</summary></mirror>
+      <mirror of="taskbar-corner-radius" name="dock-corner-radius"><summary>Floating Dock corner radius</summary></mirror>
+    </mirrors>
+    <key name="dock-panel-blur-enabled" type="b">
+      <default>true</default>
+      <summary>Blur the Dock with Blur My Shell</summary>
+    </key>
+    <mirrors prefix="dock-">
+      <mirror of="transparency-on-unmaximized"><summary>Enable dynamic Dock transparency</summary></mirror>
+      <mirror of="transparency-dynamic-behavior"><summary>Windows that restore Dock transparency</summary></mirror>
+      <mirror of="transparency-dynamic-distance"><summary>Dynamic Dock transparency trigger distance</summary></mirror>
+      <mirror of="transparency-dynamic-animation-time"><summary>Dock transparency animation duration</summary></mirror>
+      <mirror of="panel-theme-follow-system"><default>false</default><summary>Match the Dock to the active GNOME Shell theme</summary></mirror>
+      <mirror of="panel-theme"><summary>Dock colour scheme when not following the system</summary></mirror>
+      <mirror of="workspace-scroll-action"><summary>Action when scrolling over empty Dock space</summary></mirror>
+      <mirror of="workspace-scroll-delay"><summary>Minimum delay between Dock scroll actions in milliseconds</summary></mirror>
+      <mirror of="taskbar-horizontal-settings" name="dock-horizontal-settings"><summary>Settings saved for a horizontal Dock</summary></mirror>
+      <mirror of="taskbar-horizontal-settings-saved" name="dock-horizontal-settings-saved"><summary>Whether horizontal Dock settings are saved</summary></mirror>
+      <mirror of="taskbar-vertical-settings" name="dock-vertical-settings"><summary>Settings saved for a vertical Dock</summary></mirror>
+      <mirror of="taskbar-vertical-settings-saved" name="dock-vertical-settings-saved"><summary>Whether vertical Dock settings are saved</summary></mirror>
+      <mirror of="taskbar-axis-profiles-enabled" name="dock-axis-profiles-enabled"><summary>Keep separate horizontal and vertical Dock settings</summary></mirror>
+      <mirror of="panel-axis-profiles-initialized" name="dock-axis-profiles-initialized"><summary>Whether Dock axis profiles have been initialized</summary></mirror>
+    </mirrors>
+    <key name="blur-my-shell-dock-mode" type="s">
+      <choices>
+        <choice value="panel" />
+        <choice value="dock" />
+        <choice value="none" />
+      </choices>
+      <default>'panel'</default>
+      <summary>Which Blur My Shell blur the running version can apply to the Dock</summary>
+    </key>
+    <key name="active-dock-axis" type="s">
+      <choices>
+        <choice value="horizontal" />
+        <choice value="vertical" />
+      </choices>
+      <default>'horizontal'</default>
+      <summary>Dock axis whose settings are currently active</summary>
+    </key>
+    <key name="dock-transparency-enabled" type="b">
+      <default>true</default>
+      <summary>Enable Dock transparency</summary>
+    </key>
+    <key name="dock-transparency-level" type="i">
+      <range min="0" max="100"/>
+      <default>20</default>
+      <summary>Dock background transparency percentage</summary>
+    </key>
+    <key name="dock-transparency-dynamic-level" type="i">
+      <range min="0" max="100"/>
+      <default>100</default>
+      <summary>Dock transparency without a matching window</summary>
+    </key>
+    <key name="dock-custom-panel-color-enabled" type="b">
+      <default>false</default>
+      <summary>Use a custom Dock color</summary>
+    </key>
+    <key name="dock-custom-panel-color" type="s">
+      <default>'#18181b'</default>
+      <summary>Custom Dock color</summary>
+    </key>
+    <key name="dock-custom-panel-gradient-enabled" type="b">
+      <default>false</default>
+      <summary>Use a gradient for the custom Dock color</summary>
+    </key>
+    <key name="dock-custom-panel-gradient-color" type="s">
+      <default>'#333333'</default>
+      <summary>Secondary custom Dock color</summary>
+    </key>
+    <key name="dock-custom-panel-gradient-direction" type="s">
+      <choices>
+        <choice value="vertical"/>
+        <choice value="horizontal"/>
+      </choices>
+      <default>'vertical'</default>
+      <summary>Custom Dock gradient direction</summary>
+    </key>
+    <key name="dock-panel-border-enabled" type="b">
+      <default>true</default>
+      <summary>Show the Dock border in dark mode</summary>
+    </key>
+    <key name="dock-panel-border-light-enabled" type="b">
+      <default>false</default>
+      <summary>Show the Dock border in light mode</summary>
+    </key>
+  </schema>
+</schemalist>

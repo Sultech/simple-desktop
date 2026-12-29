@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.simple-taskbar.default-panel"
+          path="/org/gnome/shell/extensions/simple-taskbar/default-panel/">
+    <key name="default-panel-button-corner-radius" type="i">
+      <range min="-1" max="16" />
+      <default>-1</default>
+      <summary>Default panel: Corner radius of panel item highlights</summary>
+      <description>Use -1 for the theme default or 0 through 16 for an explicit pixel value</description>
+    </key>
+    <key name="default-panel-buttons-follow-app-highlight" type="b">
+      <default>false</default>
+      <summary>Retired: default panel: match panel item highlights to application icons</summary>
+      <description>No longer read; kept so its stored value can be reset</description>
+    </key>
+    <key name="default-panel-clock-style" type="s">
+      <choices>
+        <choice value="gnome" />
+        <choice value="windows" />
+        <choice value="custom" />
+      </choices>
+      <default>'gnome'</default>
+      <summary>Default panel: Show the time above the date when the panel has room</summary>
+    </key>
+    <mirrors prefix="default-panel-window-" summary-prefix="Default panel windows: ">
+      <mirror of="app-alignment"><default>'left'</default></mirror>
+      <mirror of="icon-size"><default>16</default></mirror>
+      icon-spacing icon-edge-padding group-apps-label-max-width group-apps-use-fixed-width
+      <mirror of="combine-app-buttons-mode"><choices>
+        <choice value="never" />
+        <choice value="when-full" />
+      </choices><default>'never'</default><summary>Choose when running windows in the default panel are combined</summary></mirror>
+      running-indicator-position running-indicator-style running-indicator-size
+      running-indicator-full-length custom-indicator-colors-enabled
+      match-icon-color focused-indicator-color unfocused-indicator-color
+      running-indicator-reserve-enabled running-indicator-reserve-symmetrical
+      running-indicator-reserve-size taskbar-highlight-style taskbar-highlight-size-follow-icon
+      taskbar-highlight-size-enabled taskbar-highlight-size classic-highlight-appicon-hover
+      classic-highlight-appicon-hover-background-color classic-highlight-appicon-pressed-background-color
+      classic-highlight-appicon-hover-border-radius classic-focus-highlight classic-focus-highlight-dominant
+      classic-focus-highlight-color
+      classic-focus-highlight-opacity
+      animate-appicon-hover-animation-type animate-appicon-hover-animation-duration
+      animate-appicon-hover-animation-rotation animate-appicon-hover-animation-travel
+      animate-appicon-hover-animation-zoom animate-appicon-hover-animation-convexity
+      animate-appicon-hover-animation-extent
+      <mirror of="application-click-action"><summary>Action when a running application is clicked</summary></mirror>
+      application-click-animation show-notification-badges notification-badge-size
+      notification-badge-position
+      show-progress-bars progress-bar-follow-indicator-colors progress-bar-color
+      progress-bar-automatic-thickness progress-bar-thickness
+      application-overflow-enabled
+      application-overflow-style
+      <mirror of="shift-click-action"><summary>Action when Shift-clicking a running application</summary></mirror>
+      <mirror of="ctrl-click-action"><summary>Action when Ctrl-clicking a running application</summary></mirror>
+      <mirror of="middle-click-action"><summary>Action when middle-clicking a running application</summary></mirror>
+      <mirror of="shift-middle-click-action"><summary>Action when Shift-middle-clicking a running application</summary></mirror>
+      <mirror of="scroll-icon-action"><summary>Action when scrolling over an application icon</summary></mirror>
+      <mirror of="scroll-icon-delay"><summary>Minimum delay between application icon scrolls in milliseconds</summary></mirror>
+      <mirror of="scroll-icon-follow-panel-delay"><summary>Use the active taskbar or Dock scroll delay for application icon scrolling</summary></mirror>
+      <mirror of="application-hover-action"><summary>Action when hovering over an application icon</summary></mirror>
+      <mirror of="show-window-previews-timeout"><summary>Delay before showing window previews</summary></mirror>
+      <mirror of="leave-timeout"><summary>Delay before hiding window previews</summary></mirror>
+      <mirror of="peek-mode"><summary>Enable window preview peeking</summary></mirror>
+      <mirror of="enter-peek-mode-timeout"><summary>Delay before window preview peeking</summary></mirror>
+      <mirror of="peek-mode-opacity"><summary>Opacity of other windows while peeking</summary></mirror>
+      <mirror of="preview-middle-click-close"><summary>Close a window when its preview is middle-clicked</summary></mirror>
+      <mirror of="isolate-workspaces"><summary>Show running applications from the active workspace only</summary></mirror>
+      isolate-monitors
+    </mirrors>
+    <key name="default-panel-show-running-windows" type="b">
+      <default>false</default>
+      <summary>Show running windows in the Default GNOME Panel</summary>
+      <description>Show running windows with labels on horizontal default panels, independently of Dock grouping</description>
+    </key>
+    <key name="default-panel-mode-settings" type="a{sv}">
+      <default>{}</default>
+      <summary>Settings saved for Default GNOME Panel mode</summary>
+    </key>
+    <key name="default-panel-mode-settings-saved" type="b">
+      <default>false</default>
+      <summary>Whether Default GNOME Panel mode settings are saved</summary>
+    </key>
+    <key name="default-panel-horizontal-settings" type="a{sv}">
+      <default>{}</default>
+      <summary>Settings saved for a horizontal Default GNOME Panel</summary>
+    </key>
+    <key name="default-panel-horizontal-settings-saved" type="b">
+      <default>false</default>
+      <summary>Whether horizontal Default GNOME Panel settings are saved</summary>
+    </key>
+    <key name="default-panel-vertical-settings" type="a{sv}">
+      <default>{}</default>
+      <summary>Settings saved for a vertical Default GNOME Panel</summary>
+    </key>
+    <key name="default-panel-vertical-settings-saved" type="b">
+      <default>false</default>
+      <summary>Whether vertical Default GNOME Panel settings are saved</summary>
+    </key>
+    <key name="default-panel-axis-profiles-enabled" type="b">
+      <default>true</default>
+      <summary>Keep separate horizontal and vertical Default GNOME Panel settings</summary>
+    </key>
+    <key name="default-panel-start-button-location" type="s">
+      <choices>
+        <choice value="dock" />
+        <choice value="panel" />
+      </choices>
+      <default>'dock'</default>
+      <summary>Place the Start button in the Dock or the panel in Default Panel mode</summary>
+    </key>
+    <key name="default-panel-start-button-position" type="s">
+      <choices>
+        <choice value="left" />
+        <choice value="center" />
+        <choice value="right" />
+      </choices>
+      <default>'left'</default>
+      <summary>Start button position when it is in the panel in Default Panel mode</summary>
+    </key>
+    <key name="default-panel-start-button-follow-app-alignment" type="b">
+      <default>false</default>
+      <summary>Move the Start button with the application icon alignment when it is in the panel in Default Panel mode</summary>
+    </key>
+    <key name="default-panel-window-group-apps-label-font-size" type="i">
+      <range min="6" max="24" />
+      <default>14</default>
+      <summary>Default panel windows: Application title font size</summary>
+      <description>Font size for window title labels on uncombined applications</description>
+    </key>
+    <key name="default-panel-window-group-apps-label-font-weight" type="s">
+      <choices>
+        <choice value="inherit" />
+        <choice value="normal" />
+        <choice value="lighter" />
+        <choice value="bold" />
+        <choice value="bolder" />
+      </choices>
+      <default>'inherit'</default>
+      <summary>Default panel windows: Application title font weight</summary>
+      <description>Font weight for window title labels on uncombined applications</description>
+    </key>
+  </schema>
+</schemalist>

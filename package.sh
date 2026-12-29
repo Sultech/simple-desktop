@@ -16,6 +16,8 @@ if ! command -v msgfmt >/dev/null 2>&1; then
     exit 1
 fi
 
+# The Dock and default panel schemas mirror keys of the main schema.
+python3 "$SOURCE_DIR/tools/generate-schemas.py" "$SOURCE_DIR/schemas"
 glib-compile-schemas --strict "$SOURCE_DIR/schemas"
 
 mkdir -p "$OUT_DIR"
