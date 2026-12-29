@@ -20,6 +20,9 @@ export function pressureBarriersSupported() {
 
 export class EdgePressureBarrier {
     constructor({edge, position, threshold, onTrigger}) {
+        this._edge = edge;
+        this._position = position;
+        this._threshold = threshold;
         this._barrier = new Meta.Barrier({
             backend: global.backend,
             ...edge,
@@ -32,6 +35,12 @@ export class EdgePressureBarrier {
         );
         this._pressureBarrier.addBarrier(this._barrier);
         this._triggerId = this._pressureBarrier.connect('trigger', onTrigger);
+    }
+
+    matches(edge, position, threshold) {
+        return this._position === position && this._threshold === threshold &&
+            this._edge.x1 === edge.x1 && this._edge.x2 === edge.x2 &&
+            this._edge.y1 === edge.y1 && this._edge.y2 === edge.y2;
     }
 
     destroy() {

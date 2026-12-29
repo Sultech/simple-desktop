@@ -160,7 +160,7 @@ export class PanelInteractionController {
                 lockItem.setOrnament(
                     this._settings.get_boolean('taskbar-locked')
                         ? PopupMenu.Ornament.CHECK
-                        : PopupMenu.Ornament.NONE
+                        : PopupMenu.Ornament.HIDDEN
                 );
                 lockItem.remove_style_class_name(
                     'popup-ornamented-menu-item'

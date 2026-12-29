@@ -31,11 +31,12 @@ export function dynamicTransparencyStyle(
     getGeometry
 ) {
     if (!enabled)
-        return {dynamicOpacity: null, transitionDuration: 0};
+        return {dynamicOpacity: null, transitionDuration: 0, touched: false};
 
     const hasTransparencyWindow = Boolean(monitor) &&
         hasDynamicTransparencyWindow(settings, monitor, getGeometry());
     return {
+        touched: hasTransparencyWindow,
         dynamicOpacity: hasTransparencyWindow
             ? null
             : panelDynamicTransparencyOpacity(settings),

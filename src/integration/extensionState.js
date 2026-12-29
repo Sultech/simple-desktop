@@ -18,3 +18,9 @@ export function extensionWillBeActive(uuid) {
     const extension = Main.extensionManager.lookup(uuid);
     return Boolean(extension?.enabled || extensionStateIsActive(extension));
 }
+
+export function watchBooleanSetting(settings, key, owner, sync) {
+    const refresh = () => sync(settings.get_boolean(key));
+    settings.connectObject(`changed::${key}`, refresh, owner);
+    refresh();
+}

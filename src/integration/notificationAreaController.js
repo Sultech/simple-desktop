@@ -54,7 +54,7 @@ export class NotificationAreaController {
         this._applyClockOffset(clock);
         const children = [];
         for (const actor of selectedActors) {
-            if (actor === clock) {
+            if (actor === clock && selectedActors.indexOf(clock) > 0) {
                 if (!this._clockSpacer) {
                     this._clockSpacer = new St.Widget({
                         width: TRAY_CLOCK_SPACING,

@@ -9,6 +9,30 @@ function liveOverride(prototype, methodName) {
     return liveOverrides.get(prototype)?.get(methodName);
 }
 
+// Shell can retain native vfunc wrappers after restoration. Keep the factory
+// and its controller out of the wrapper's lexical environment. A restored
+// wrapper forwards to the live override, unless it is already forwarding:
+// a live override installed over this wrapper (another manager's, on the
+// same method) calls it as its original, and forwarding again looped
+// without end (AppDisplay._loadApps of appGridLayout.js and
+// appGridPinnedApps.js).
+function dispatchOverride(prototype, methodName, override, originalMethod) {
+    let forwarding = false;
+    return function (...args) {
+        if (override.method)
+            return override.method.apply(this, args);
+        const live = forwarding ? null : liveOverride(prototype, methodName)?.method;
+        if (!live)
+            return originalMethod?.apply(this, args);
+        forwarding = true;
+        try {
+            return live.apply(this, args);
+        } finally {
+            forwarding = false;
+        }
+    };
+}
+
 export class SafeInjectionManager extends InjectionManager {
     constructor() {
         super();
@@ -19,10 +43,7 @@ export class SafeInjectionManager extends InjectionManager {
         const override = {method: null};
         super.overrideMethod(prototype, methodName, originalMethod => {
             override.method = createOverrideFunc(originalMethod);
-            return function (...args) {
-                const method = override.method ?? liveOverride(prototype, methodName)?.method ?? originalMethod;
-                return method?.apply(this, args);
-            };
+            return dispatchOverride(prototype, methodName, override, originalMethod);
         });
 
         let protoOverrides = this._overrides.get(prototype);
