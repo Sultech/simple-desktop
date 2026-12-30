@@ -51,6 +51,7 @@ import {
 } from './src/taskbar/windowMinimizeEffectController.js';
 import {OverviewIntegration} from './src/integration/overviewIntegration.js';
 import {AppGridLayout} from './src/integration/appGridLayout.js';
+import {AppGridEmptyClick} from './src/integration/appGridEmptyClick.js';
 import {hidePanelBlur, resetPanelBlur} from './src/integration/blurMyShellRuntime.js';
 import {
     clearInterruptedProfileTransition,
@@ -126,6 +127,7 @@ export default class SimpleTaskbarExtension extends Extension {
             this._settings
         );
         this._appGridLayout = new AppGridLayout(this._settings);
+        this._appGridEmptyClick = new AppGridEmptyClick(this._settings);
         this._core = new PanelTaskbarCore({
             settings: this._applicationSettings,
             appSystem: this._appSystem,
@@ -274,6 +276,7 @@ export default class SimpleTaskbarExtension extends Extension {
         this._core.taskbarController.enable();
         this._windowMinimizeEffectController.enable();
         this._appGridLayout.enable();
+        this._appGridEmptyClick.enable();
         Main.layoutManager._updateRegions();
     }
 
@@ -286,6 +289,8 @@ export default class SimpleTaskbarExtension extends Extension {
         this._applicationSettings.disconnectObject(this);
         this._appGridLayout.destroy();
         this._appGridLayout = null;
+        this._appGridEmptyClick.destroy();
+        this._appGridEmptyClick = null;
         this._core.taskbarController.disableHoverAnimations();
         this._windows10ThemeController.destroy();
         this._windows10ThemeController = null;

@@ -115,6 +115,12 @@ export function addAppGridGroup(page, settings, connectSettings) {
     }, connectSettings);
     foldersRow.tooltip_text = _('Group apps into folders; when off, apps from folders show as normal icons and the folders are kept');
     card.add(addIcon(foldersRow, 'folder-symbolic'));
+    const emptyClickRow = createSwitchRow(settings, {
+        key: 'app-grid-close-on-empty-click',
+        title: _('Close When Clicking Empty Space'),
+    }, connectSettings);
+    emptyClickRow.tooltip_text = _('Return to the desktop when a click in the app grid lands on no app, folder or button');
+    card.add(addIcon(emptyClickRow, 'window-close-symbolic'));
     const shellSettings = new Gio.Settings({schema_id: 'org.gnome.shell'});
     const syncRows = () => {
         const available = !extensionEnabled(shellSettings, V_SHELL_UUID);

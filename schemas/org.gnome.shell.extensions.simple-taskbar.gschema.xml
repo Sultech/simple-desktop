@@ -1275,6 +1275,10 @@
       <summary>Show app folders in the GNOME app grid</summary>
       <description>When disabled, apps from folders appear as normal icons; the folders themselves are kept</description>
     </key>
+    <key name="app-grid-close-on-empty-click" type="b">
+      <default>false</default>
+      <summary>Close the app grid on a click in empty space</summary>
+    </key>
     <key name="start-menu-show-locations" type="b">
       <default>false</default>
       <summary>Show folder shortcuts in the Start Menu</summary>
