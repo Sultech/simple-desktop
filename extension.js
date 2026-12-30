@@ -62,6 +62,7 @@ import {connectPanelSizingSignals} from './src/panel/panelSettingsSignals.js';
 import {WindowsXpThemeController} from './src/panel/windowsXpThemeController.js';
 import {Windows10ThemeController} from './src/panel/windows10ThemeController.js';
 import {CLICK_ACTION} from './src/shared/interactionActions.js';
+import {releaseIconMeasures} from './src/shared/iconNormalizer.js';
 
 export default class SimpleTaskbarExtension extends Extension {
     enable() {
@@ -325,6 +326,7 @@ export default class SimpleTaskbarExtension extends Extension {
         this._windowMinimizeEffectController = null;
         this._core.destroy();
         this._core = null;
+        releaseIconMeasures();
         this._switcherKeybindings.destroy();
         this._switcherKeybindings = null;
         this._overlayModel.destroy();

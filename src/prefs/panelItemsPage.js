@@ -168,11 +168,17 @@ export function addPanelItemsPage({
         },
     };
     const modules = addCardGroup(page, {title: _('Modules')});
-    const trayModuleRow = addCardSwitch(modules, settings, {
+    const trayModuleRow = addCardSwitchExpander(modules, settings, {
         key: 'tray-overflow-enabled',
         ...moduleLabels['tray-overflow'],
         iconName: 'pan-up-symbolic',
+    }, connectSettings);
+    const normalizeTrayIconsRow = createSwitchRow(settings, {
+        key: 'tray-overflow-normalize-icon-sizes',
+        title: _('Normalize Icon Sizes'),
     });
+    normalizeTrayIconsRow.tooltip_text = _('Draw tray icons with a lot of empty space around them as large as the others');
+    trayModuleRow.add_row(addIcon(normalizeTrayIconsRow, 'zoom-fit-best-symbolic'));
     addCardSwitch(modules, settings, {
         key: 'volume-mixer-enabled',
         title: _('Application Volume Mixer'),

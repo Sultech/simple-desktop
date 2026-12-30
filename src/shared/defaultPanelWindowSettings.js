@@ -10,6 +10,7 @@ export const DEFAULT_PANEL_WINDOW_SETTING_KEYS = Object.freeze([
     'icon-size',
     'icon-spacing',
     'icon-edge-padding',
+    'normalize-icon-sizes',
     'group-apps-label-font-size',
     'group-apps-label-font-weight',
     'group-apps-label-max-width',

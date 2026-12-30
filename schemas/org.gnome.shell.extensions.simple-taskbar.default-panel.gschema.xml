@@ -44,6 +44,10 @@
       <default>7</default>
       <summary>Default panel windows: Space between application icons and the taskbar edges</summary>
     </key>
+    <key name="default-panel-window-normalize-icon-sizes" type="b">
+      <default>false</default>
+      <summary>Default panel windows: Draw icons with a lot of empty space around them as large as the others</summary>
+    </key>
     <key name="default-panel-window-group-apps-label-font-size" type="i">
       <range min="6" max="24" />
       <default>14</default>

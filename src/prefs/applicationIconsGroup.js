@@ -129,6 +129,12 @@ function addApplicationIconControls({
         },
         connectSettings
     );
+    addCardSwitch(group, settings, {
+        key: 'normalize-icon-sizes',
+        title: _('Normalize Icon Sizes'),
+        tooltip: _('Draw icons with a lot of empty space around them as large as the others'),
+        iconName: 'zoom-fit-best-symbolic',
+    });
     group.add(addIcon(advanced, 'document-properties-symbolic'));
     if (!defaultPanelSizing) {
         iconSizeRow.tooltip_text = _('The panel grows automatically when larger icons need more room');

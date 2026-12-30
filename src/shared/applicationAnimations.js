@@ -81,9 +81,9 @@ export function hoverRenderScale(settings) {
         : APP_ICON_HOVER_RENDER_SCALE;
 }
 
-export function applyIconRenderScale(icon, iconSize, renderScale) {
-    if (renderScale === APP_ICON_HOVER_RENDER_SCALE) {
-        icon.icon_size = iconSize * APP_ICON_HOVER_RENDER_SCALE;
+export function applyIconRenderScale(icon, iconSize, renderScale, contentScale = 1) {
+    if (renderScale === APP_ICON_HOVER_RENDER_SCALE || contentScale > 1) {
+        icon.icon_size = Math.round(iconSize * renderScale * contentScale);
         icon.set_size(iconSize, iconSize);
     } else {
         icon.icon_size = iconSize;

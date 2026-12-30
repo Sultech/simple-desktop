@@ -20,6 +20,7 @@ import {TaskbarDragController} from './taskbarDragController.js';
 import {TaskbarAppItemFactory} from './taskbarAppItemFactory.js';
 import {TaskbarAppearanceController} from './taskbarAppearanceController.js';
 import {TaskbarEntryModel} from './taskbarEntryModel.js';
+import {IconSizeNormalizer} from './iconSizeNormalizer.js';
 import {
     combinedAppsForLength,
     iconSizeForTaskbarLength,
@@ -340,6 +341,11 @@ export class TaskbarController {
                 this._queueRedisplay();
             },
         });
+        this._iconSizeNormalizer = new IconSizeNormalizer({
+            settings: this._settings,
+            onScaleChanged: item =>
+                this._iconHoverAnimationController.syncIconResolution(item),
+        });
         this._iconHoverAnimationController =
             new TaskbarIconHoverAnimationController({
                 settings: this._settings,
@@ -348,6 +354,8 @@ export class TaskbarController {
                 getStartButton: () => this._getHoverAnimationStartButton(),
                 dragController: this._dragController,
                 getIconSize: () => this._iconSize,
+                getContentScale: (item, iconSize) =>
+                    this._iconSizeNormalizer.getScale(item, iconSize),
                 getPanelThickness: () => this._panelHeight,
                 getVertical: () => panelIsVertical(this._settings),
                 isDragging: () => this.isDragging,
@@ -546,6 +554,7 @@ export class TaskbarController {
         this._appSignals.clear();
         this._appWindows.clear();
 
+        this._iconSizeNormalizer.destroy();
         this._overlayController.destroy();
         this._overlayController = null;
         this._iconGeometryController.destroy();
@@ -872,6 +881,10 @@ export class TaskbarController {
         this._overlayController.sync();
         this._pinnedSeparatorController.syncGeometry();
         this.queueIconGeometryUpdate();
+    }
+
+    normalizeIcon(icon, iconSize) {
+        this._iconSizeNormalizer.normalize(icon, iconSize);
     }
 
     getIconSize() {

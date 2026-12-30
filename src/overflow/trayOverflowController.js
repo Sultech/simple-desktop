@@ -23,6 +23,7 @@ import {
 import {dynamicTaskbarEnabled} from '../shared/panelModeSettings.js';
 import {shellMenusUseLightTheme} from '../themeUtils.js';
 import {appendStyle, setStylePseudoClass} from '../shared/styleUtils.js';
+import {TrayIconNormalizer} from './trayIconNormalizer.js';
 import {WindowsXpTrayDrawer} from './windowsXpTrayDrawer.js';
 
 export const TRAY_OVERFLOW_ROLE = 'simple-taskbar-tray-overflow';
@@ -35,6 +36,7 @@ const SHELL_VERSION = parseInt(Config.PACKAGE_VERSION);
 const VISIBLE_ICONS_KEY = 'tray-overflow-visible-icons';
 const EXTENSION_ICONS_KEY = 'tray-overflow-extension-icons';
 const ICON_ORDER_KEY = 'tray-overflow-icon-order';
+const NORMALIZE_ICONS_KEY = 'tray-overflow-normalize-icon-sizes';
 const APPINDICATOR_CLASSES = ['IndicatorStatusIcon', 'IndicatorTrayIcon'];
 const SNAP_BACK_ANIMATION_TIME = 200;
 const ARROW_SPIN_ANIMATION_TIME = 200;
@@ -122,6 +124,7 @@ export class TrayOverflowController {
             `changed::${VISIBLE_ICONS_KEY}`, () => this._sync(),
             `changed::${EXTENSION_ICONS_KEY}`, () => this._sync(),
             `changed::${ICON_ORDER_KEY}`, () => this._relayoutGrid(),
+            `changed::${NORMALIZE_ICONS_KEY}`, () => this._syncIconSizes(),
             'changed::windows-xp-theme-enabled',
             () => this._onXpThemeChanged(),
             this
@@ -1044,6 +1047,7 @@ export class TrayOverflowController {
             lastClickTime: -1,
             lastClickX: -1,
             lastClickY: -1,
+            iconNormalizer: new TrayIconNormalizer(indicator),
         };
         this._stashed.set(role, entry);
         this._queueRelayout();
@@ -1095,7 +1099,18 @@ export class TrayOverflowController {
             this
         );
         this._applyTrayIndicatorStyle(entry);
+        this._syncIconSize(entry);
         this._clickOnRelease(indicator);
+    }
+
+    _syncIconSize(entry) {
+        entry.iconNormalizer.setEnabled(
+            this._settings.get_boolean(NORMALIZE_ICONS_KEY) && !this._usesXpDrawer());
+    }
+
+    _syncIconSizes() {
+        for (const entry of this._stashed.values())
+            this._syncIconSize(entry);
     }
 
     _forget(role) {
@@ -1124,6 +1139,7 @@ export class TrayOverflowController {
         closePopupMenu(indicator.menu, false);
         if (indicator.menu instanceof PopupMenu.PopupMenu)
             indicator.menu.setSourceAlignment(0.5);
+        entry.iconNormalizer.destroy();
         indicator.set_style(entry.originalStyle || null);
         indicator.queue_relayout();
 

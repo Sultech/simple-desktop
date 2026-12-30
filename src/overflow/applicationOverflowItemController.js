@@ -57,10 +57,9 @@ export class ApplicationOverflowItemController {
 
         const app = item._taskbarApp;
         const window = item._taskbarWindow;
-        const icon = app.create_icon_texture(Math.min(
-            32,
-            this._taskbarController.getIconSize()
-        ));
+        const iconSize = Math.min(32, this._taskbarController.getIconSize());
+        const icon = app.create_icon_texture(iconSize);
+        this._taskbarController.normalizeIcon(icon, iconSize);
         const label = new St.Label({
             text: taskbarLabelText(window, app),
             y_align: Clutter.ActorAlign.CENTER,
