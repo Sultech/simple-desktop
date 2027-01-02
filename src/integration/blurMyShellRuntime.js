@@ -21,14 +21,8 @@ const DOCK_PANEL_BLUR_NAME = 'panelBox';
 export const DOCK_BOX_NAME = 'simpleTaskbarDockBox';
 
 export function panelBlurIsActive(panel) {
-    const panelBlur = getPanelBlur();
-    if (!panelBlur || !blurMyShellOverridesPanelBackground())
-        return false;
-
-    const actors = panelBlur.actors_list.find(
-        actors => actors.widgets.panel === panel
-    );
-    if (!actors)
+    const actors = panelBlurActors(panel);
+    if (!actors || !blurMyShellOverridesPanelBackground())
         return false;
 
     return actors.should_override !== false ||
@@ -36,17 +30,14 @@ export function panelBlurIsActive(panel) {
 }
 
 export function preservePanelBlurRadiusStyle(panel, style) {
-    const actors = getPanelBlur().actors_list.find(
-        actors => actors.widgets.panel === panel
-    );
+    const actors = panelBlurActors(panel);
     const radiusStyle = actors.radius_style ?? '';
     const baseStyle = style.replaceAll(radiusStyle, '').replace(/[\s;]+$/, '');
     return [baseStyle, radiusStyle].filter(Boolean).join('; ') || null;
 }
 
 export function removePanelBlurRadiusStyle(panel, style) {
-    const panelBlur = getPanelBlur();
-    const actors = panelBlur?.actors_list.find(actors => actors.widgets.panel === panel);
+    const actors = panelBlurActors(panel);
     if (!actors?.radius_style || !style)
         return style;
 
@@ -55,13 +46,7 @@ export function removePanelBlurRadiusStyle(panel, style) {
 }
 
 export function syncPanelBlurCornerRadius(panel, radius) {
-    const panelBlur = getPanelBlur();
-    if (!panelBlur)
-        return;
-
-    const actors = panelBlur.actors_list.find(
-        actors => actors.widgets.panel === panel
-    );
+    const actors = panelBlurActors(panel);
     if (!actors)
         return;
 
@@ -89,7 +74,7 @@ export function syncPanelBlurCornerRadius(panel, radius) {
         };
         const pipelineId = radius
             ? BLUR_MY_SHELL_ROUNDED_PIPELINE
-            : panelBlur.settings.panel.PIPELINE;
+            : getPanelBlur().settings.panel.PIPELINE;
         if (pipeline.pipeline_id !== pipelineId) {
             pipeline.change_pipeline_to(pipelineId);
             return;
@@ -115,6 +100,10 @@ function syncStaticBlurCornerRadius(background, radius) {
 export function getPanelBlur() {
     const panelBlur = global.blur_my_shell?._panel_blur;
     return panelBlur?.enabled ? panelBlur : null;
+}
+
+function panelBlurActors(panel) {
+    return getPanelBlur()?.actors_list.find(actors => actors.widgets.panel === panel);
 }
 
 function blurMyShellVersion() {
@@ -199,12 +188,9 @@ export function syncPanelBlurPipeline(panel, light) {
     if (!blurMyShellTintsWithPipelines())
         return;
 
-    const panelBlur = getPanelBlur();
-    const actors = panelBlur.actors_list.find(
-        actors => actors.widgets.panel === panel
-    );
+    const actors = panelBlurActors(panel);
     if (changeBlurPipeline(actors.pipeline, actors.widgets.background, blurMyShellPanelPipeline(light)))
-        panelBlur.dynamic_overview.refresh_background(actors);
+        getPanelBlur().dynamic_overview.refresh_background(actors);
 }
 
 export function restorePanelBlurPipeline() {
@@ -273,11 +259,7 @@ export function hidePanelBlurForPanel(panel) {
         return;
 
     panelBlur.maybe_blur_panel(panel);
-    const actors = panelBlur.actors_list.find(
-        actors => actors.widgets.panel === panel
-    );
-    if (actors)
-        actors.widgets.background.hide();
+    panelBlurActors(panel)?.widgets.background.hide();
 }
 
 export function removePanelBlurForPanel(panel) {
@@ -285,9 +267,7 @@ export function removePanelBlurForPanel(panel) {
     if (!panelBlur)
         return;
 
-    const actors = panelBlur.actors_list.find(
-        actors => actors.widgets.panel === panel
-    );
+    const actors = panelBlurActors(panel);
     panelBlur.connections.disconnect_all_for(panel);
     if (actors)
         panelBlur.destroy_blur(actors, false);
