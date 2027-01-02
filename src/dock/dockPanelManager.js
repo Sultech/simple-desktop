@@ -67,13 +67,19 @@ export class DockPanelManager extends PanelManagerBase {
             this
         );
         this._connectBlurMyShellState();
+        const blurMyShellSettings = getBlurMyShellSettings();
+        this._connectBlurMyShellKeys(blurMyShellSettings, ['pipelines']);
         this._connectBlurMyShellKeys(
-            'panel',
-            ['blur', 'corner-radius', 'pipeline', 'static-blur'],
+            getBlurMyShellChildSettings(blurMyShellSettings, 'overview'),
+            ['blur', ...BLUR_MY_SHELL_PIPELINE_KEYS]
+        );
+        this._connectBlurMyShellKeys(
+            getBlurMyShellChildSettings(blurMyShellSettings, 'panel'),
+            ['blur', 'corner-radius', 'static-blur', ...BLUR_MY_SHELL_PIPELINE_KEYS],
             'static-blur'
         );
         this._connectBlurMyShellKeys(
-            'dash-to-dock',
+            getBlurMyShellChildSettings(blurMyShellSettings, 'dash-to-dock'),
             [
                 'blur',
                 'override-background',
@@ -100,11 +106,7 @@ export class DockPanelManager extends PanelManagerBase {
         super.destroy();
     }
 
-    _connectBlurMyShellKeys(childName, keys, resetKey) {
-        const settings = getBlurMyShellChildSettings(
-            getBlurMyShellSettings(),
-            childName
-        );
+    _connectBlurMyShellKeys(settings, keys, resetKey = null) {
         if (settings)
             this._blurMyShellSettings.push(settings);
         for (const key of keys) {
