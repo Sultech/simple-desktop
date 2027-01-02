@@ -36,7 +36,11 @@ import {PanelButtonCornerRadiusController} from '../panel/panelButtonCornerRadiu
 import {PanelButtonHighlightLayer} from '../panel/panelButtonHighlightLayer.js';
 import {constrainTaskbarSize, fitTaskbarToAvailableLength} from '../panel/panelLayout.js';
 import {connectPanelAppearanceSignals} from '../panel/panelSettingsSignals.js';
-import {panelUsesLightTheme} from '../themeUtils.js';
+import {
+    DARK_ON_LIGHT_CLASS,
+    panelIsDarkOnLight,
+    panelUsesLightTheme,
+} from '../themeUtils.js';
 
 const EXTERNAL_DOCK_STYLES = new Set(BLUR_MY_SHELL_DOCK_STYLES);
 const DOCK_BACKGROUND_CLASS = 'dash-background';
@@ -47,6 +51,7 @@ const HOVER_INSET_CLASS_PREFIX =
 const PANEL_APPEARANCE_CLASSES = new Set([
     'simple-taskbar-theme-light',
     'simple-taskbar-theme-dark',
+    DARK_ON_LIGHT_CLASS,
     'simple-taskbar-border-disabled',
 ]);
 
@@ -291,6 +296,7 @@ export class DockController {
             extraClasses: [
                 ...dockFloating ? ['simple-taskbar-dock-floating'] : [],
                 light ? 'simple-taskbar-theme-light' : 'simple-taskbar-theme-dark',
+                ...panelIsDarkOnLight(light) ? [DARK_ON_LIGHT_CLASS] : [],
                 ...borderEnabled ? [] : ['simple-taskbar-border-disabled'],
             ],
         });

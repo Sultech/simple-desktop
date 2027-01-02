@@ -42,6 +42,12 @@ export function shellMenusUseLightTheme() {
     }
 }
 
+export const DARK_ON_LIGHT_CLASS = 'simple-taskbar-dark-on-light';
+
+export function panelIsDarkOnLight(light) {
+    return !light && shellMenusUseLightTheme();
+}
+
 export function panelUsesLightTheme(settings) {
     if (!settings.isDock)
         return Main.panel.has_style_class_name(
