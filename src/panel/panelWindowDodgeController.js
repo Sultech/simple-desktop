@@ -6,6 +6,7 @@ import Shell from 'gi://Shell';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {
+    monitorInFullscreen,
     windowMatchesMode,
     windowIsVisibleOnWorkspace,
     windowOverlapsPanel,
@@ -55,6 +56,7 @@ export class PanelWindowDodgeController {
             'notify::focus-window', () => this._queueSync(),
             'window-entered-monitor', () => this._queueSync(),
             'window-left-monitor', () => this._queueSync(),
+            'in-fullscreen-changed', () => this._queueSync(),
             this
         );
         this._tracker.connectObject(
@@ -209,7 +211,8 @@ export class PanelWindowDodgeController {
             DODGE_POINTER_REVEAL_KEY
         );
         const active = enabled && !Main.overview.visibleTarget &&
-            !Main.overview.animationInProgress && this._hasOverlap();
+            !Main.overview.animationInProgress &&
+            (monitorInFullscreen(monitor) || this._hasOverlap());
         this._onDodgeStateChanged(enabled, active, pointerReveal);
     }
 
