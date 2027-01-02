@@ -138,7 +138,7 @@ export class OverviewIntegration {
             );
             this._syncStartupOverview();
             if (Main.overview.visible && !this._shouldStartInOverview())
-                Main.overview.hide();
+                this._hideStartupOverview();
         }
         this._syncDashVisibility();
         this._watchDashVisibility();
@@ -254,6 +254,12 @@ export class OverviewIntegration {
             window.unmaximize(Meta.MaximizeFlags.BOTH);
         else
             window.unmaximize();
+    }
+
+    async _hideStartupOverview() {
+        await Main.overview._overview.controls.layout_manager.ensureAllocation();
+        if (this._settings)
+            Main.overview.hide();
     }
 
     _queueStartupOverview() {
