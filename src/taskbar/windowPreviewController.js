@@ -53,7 +53,6 @@ class PreviewMediaControls {
         this._previousButton = this._addButton('media-skip-backward-symbolic', _('Previous'), () => this._player.previous());
         this._playButton = this._addButton('media-playback-start-symbolic', _('Play or Pause'), () => this._player.playPause());
         this._nextButton = this._addButton('media-skip-forward-symbolic', _('Next'), () => this._player.next());
-        this.actor.connect('destroy', () => this._onDestroy());
         this._source.connectObject(
             'player-added', (_source, player) => {
                 this._trackPlayer(player);
@@ -68,6 +67,20 @@ class PreviewMediaControls {
         for (const player of this._source.players)
             this._trackPlayer(player);
         this._sync();
+    }
+
+    destroy() {
+        this._source.disconnectObject(this);
+        for (const player of this._source.players)
+            player.disconnectObject(this);
+        this._player = null;
+        this._source = null;
+        this._app = null;
+        this._previousButton = null;
+        this._playButton = null;
+        this._nextButton = null;
+        this.actor.destroy();
+        this.actor = null;
     }
 
     _addButton(iconName, accessibleName, onClicked) {
@@ -107,15 +120,6 @@ class PreviewMediaControls {
             button.opacity = available ? 255 : 80;
         }
     }
-
-    _onDestroy() {
-        this._source.disconnectObject(this);
-        for (const player of this._source.players)
-            player.disconnectObject(this);
-        this._player = null;
-        this._source = null;
-        this._app = null;
-    }
 }
 
 export class WindowPreviewController {
@@ -150,6 +154,7 @@ export class WindowPreviewController {
         this._previewRefreshId = 0;
         this._previewHoverItem = null;
         this._closingPreviewMenus = new Map();
+        this._mediaControls = new Map();
         this._peekController = new WindowPeekController(settings, () => Boolean(this._previewItem));
         this._tooltipController = new TaskbarTooltipController({
             settings,
@@ -232,6 +237,7 @@ export class WindowPreviewController {
         this._closingPreviewMenus.clear();
         for (const [menu, anchor] of closingMenus)
             this._destroyPreviewMenu(menu, anchor);
+        this._mediaControls = null;
 
         this._getTaskbarItems = null;
         this._getInterestingWindows = null;
@@ -260,8 +266,8 @@ export class WindowPreviewController {
     destroyButton(button) {
         if (this._previewItem?._taskbarButton === button)
             this.hide();
-        else
-            button._taskbarPreviewMenu?.destroy();
+        else if (button._taskbarPreviewMenu)
+            this._destroyPreviewMenu(button._taskbarPreviewMenu, null);
         button._taskbarPreviewMenu = null;
         button._taskbarPreviewBox = null;
     }
@@ -538,8 +544,11 @@ export class WindowPreviewController {
         }
 
         section.actor.add_child(scrollView);
-        if (this._settings.get_boolean('preview-media-controls'))
-            section.actor.add_child(new PreviewMediaControls(item._taskbarApp).actor);
+        if (this._settings.get_boolean('preview-media-controls')) {
+            const mediaControls = new PreviewMediaControls(item._taskbarApp);
+            this._mediaControls.set(menu, mediaControls);
+            section.actor.add_child(mediaControls.actor);
+        }
         menu.addMenuItem(section);
         // Window previews are visual flyouts rather than modal menus, so they
         // must not consume the first click intended for the source icon.
@@ -643,6 +652,8 @@ export class WindowPreviewController {
     }
 
     _destroyPreviewMenu(menu, anchor) {
+        this._mediaControls.get(menu)?.destroy();
+        this._mediaControls.delete(menu);
         menu.destroy();
         if (anchor)
             anchor.destroy();
