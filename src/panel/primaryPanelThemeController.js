@@ -156,15 +156,9 @@ export class PrimaryPanelThemeController {
     }
 
     syncEdgeClass() {
-        const position = panelPosition(this._settings);
-        for (const edge of ['top', 'bottom', 'left', 'right']) {
-            Main.panel.remove_style_class_name(
-                `simple-taskbar-panel-${edge}`
-            );
-        }
-        Main.panel.add_style_class_name(
-            `simple-taskbar-panel-${position}`
-        );
+        const edgeClass = `simple-taskbar-panel-${panelPosition(this._settings)}`;
+        for (const styleClass of PANEL_EDGE_CLASSES)
+            setStyleClass(Main.panel, styleClass, styleClass === edgeClass);
     }
 
     syncBorder() {
