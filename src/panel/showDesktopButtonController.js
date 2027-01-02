@@ -175,6 +175,7 @@ export class ShowDesktopButtonController {
         if (!this._button.hover || !this._settings.get_boolean('show-desktop-peek'))
             return;
 
+        this._clearPeekTimeout();
         this._peekTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, this._settings.get_int('show-desktop-peek-delay'), () => {
             this._peekTimeoutId = 0;
             if (!Main.overview.visible)
@@ -190,10 +191,14 @@ export class ShowDesktopButtonController {
         Main.overview.connectObject('showing', () => this._endPeek(0), this);
     }
 
-    _endPeek(duration) {
+    _clearPeekTimeout() {
         if (this._peekTimeoutId)
             GLib.Source.remove(this._peekTimeoutId);
         this._peekTimeoutId = 0;
+    }
+
+    _endPeek(duration) {
+        this._clearPeekTimeout();
         global.display.disconnectObject(this);
         Main.overview.disconnectObject(this);
         this._fadePeekedWindows(255, duration);
