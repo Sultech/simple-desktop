@@ -3,7 +3,11 @@
 
 import Cogl from 'gi://Cogl';
 
-import {preservePanelBlurRadiusStyle, syncPanelBlurCornerRadius} from '../integration/blurMyShellRuntime.js';
+import {
+    preservePanelBlurRadiusStyle,
+    syncPanelBlurCornerRadius,
+    syncPanelBlurPipeline,
+} from '../integration/blurMyShellRuntime.js';
 import {panelPosition} from '../shared/panelPositionUtils.js';
 import {DEFAULT_PANEL_BACKGROUND} from '../shared/styleUtils.js';
 import {syncPanelBlurClasses} from './panelStyleClasses.js';
@@ -138,6 +142,7 @@ export function panelSurfaceStyle(actor, settings, {
     if (floating)
         syncPanelBlurCornerRadius(actor, radius);
     if (blurActive) {
+        syncPanelBlurPipeline(actor, light);
         return floating
             ? [baseStyle, floatingBlurPanelStyle(settings, light, borderEnabled, radius)].filter(Boolean).join('; ')
             : preservePanelBlurRadiusStyle(actor, baseStyle);

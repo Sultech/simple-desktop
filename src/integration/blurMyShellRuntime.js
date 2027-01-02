@@ -6,8 +6,10 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {
     BLUR_MY_SHELL_UUID,
     blurMyShellBackgroundOnProximity,
+    blurMyShellDockPipeline,
     blurMyShellOverridesDockBackground,
     blurMyShellOverridesPanelBackground,
+    blurMyShellPanelPipeline,
 } from '../shared/blurMyShellUtils.js';
 
 const BLUR_MY_SHELL_ROUNDED_PIPELINE = 'pipeline_default_rounded';
@@ -183,6 +185,43 @@ export function syncDockBlurTarget(panelBox, panel, enabled) {
 
     for (const surface of dockBlurSurfaces(dockBlur, panel))
         surface.remove_dash_blur();
+}
+
+export function syncDockBlurPipeline(panel, light) {
+    if (!blurMyShellTintsWithPipelines())
+        return;
+
+    for (const surface of dockBlurSurfaces(getDockBlur(), panel))
+        changeBlurPipeline(surface.pipeline, surface.background, blurMyShellDockPipeline(light));
+}
+
+export function syncPanelBlurPipeline(panel, light) {
+    if (!blurMyShellTintsWithPipelines())
+        return;
+
+    const panelBlur = getPanelBlur();
+    const actors = panelBlur.actors_list.find(
+        actors => actors.widgets.panel === panel
+    );
+    if (changeBlurPipeline(actors.pipeline, actors.widgets.background, blurMyShellPanelPipeline(light)))
+        panelBlur.dynamic_overview.refresh_background(actors);
+}
+
+export function restorePanelBlurPipeline() {
+    if (blurMyShellTintsWithPipelines())
+        getPanelBlur()?.update_pipeline();
+}
+
+function changeBlurPipeline(pipeline, background, pipelineId) {
+    if (!pipeline) {
+        background.setPipeline(pipelineId);
+        return false;
+    }
+    if (pipeline.pipelineId === pipelineId)
+        return false;
+
+    pipeline.change_pipeline_to(pipelineId);
+    return true;
 }
 
 function dockBlurSurfaces(dockBlur, panel) {

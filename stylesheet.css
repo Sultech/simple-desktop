@@ -201,6 +201,14 @@
     transition-duration: 0ms !important;
 }
 
+#panel.simple-taskbar-panel.simple-taskbar-dark-on-light.simple-taskbar-blur-transparent.simple-taskbar-overview {
+    background: transparent !important;
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(28, 28, 32, 0.72) !important;
+    background-gradient-end: rgba(24, 24, 28, 0.68) !important;
+    transition-duration: 0ms !important;
+}
+
 .simple-taskbar-panel.simple-taskbar-theme-light {
     background-color: rgb(224, 229, 238);
     border-top-color: rgba(0, 0, 0, 0.20);

@@ -6,6 +6,7 @@ import GLib from 'gi://GLib';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {
+    BLUR_MY_SHELL_PIPELINE_KEYS,
     blurMyShellHasKey,
     getBlurMyShellChildSettings,
     getBlurMyShellSettings,
@@ -77,6 +78,8 @@ export class DockPanelManager extends PanelManagerBase {
                 'blur',
                 'override-background',
                 'style-dash-to-dock',
+                'static-blur',
+                ...BLUR_MY_SHELL_PIPELINE_KEYS,
             ],
             'blur'
         );

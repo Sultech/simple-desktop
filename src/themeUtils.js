@@ -43,6 +43,7 @@ export function shellMenusUseLightTheme() {
 }
 
 export const DARK_ON_LIGHT_CLASS = 'simple-taskbar-dark-on-light';
+export const OVERVIEW_CLASS = 'simple-taskbar-overview';
 
 export function panelIsDarkOnLight(light) {
     return !light && shellMenusUseLightTheme();

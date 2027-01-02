@@ -11,6 +11,7 @@ import {
     BLUR_MY_SHELL_PANEL_DARK,
     BLUR_MY_SHELL_PANEL_LIGHT,
     BLUR_MY_SHELL_PANEL_TRANSPARENT,
+    BLUR_MY_SHELL_PIPELINE_KEYS,
     BLUR_MY_SHELL_UUID,
     blurMyShellHasKey,
     blurMyShellPanelStyle,
@@ -22,6 +23,7 @@ import {
     getPanelBlur,
     panelBlurIsActive,
     refreshPanelBlurVisibility,
+    restorePanelBlurPipeline,
     syncPanelBlurCornerRadius,
 } from '../integration/blurMyShellRuntime.js';
 import {PANEL_BLUR_CLASSES, PANEL_EDGE_CLASSES} from './panelStyleClasses.js';
@@ -33,6 +35,7 @@ import {floatingPanelCornerRadius} from './panelGeometry.js';
 import {removeStyleClasses, setStyleClass} from '../shared/styleUtils.js';
 import {
     DARK_ON_LIGHT_CLASS,
+    OVERVIEW_CLASS,
     panelIsDarkOnLight,
     shellMenusUseLightTheme,
 } from '../themeUtils.js';
@@ -44,6 +47,7 @@ const BLUR_MY_SHELL_PANEL_KEYS = [
     'override-background-dynamically-mode',
     'style-panel',
     'contrast-panel',
+    ...BLUR_MY_SHELL_PIPELINE_KEYS,
     'gradient-panel',
     'corner-radius',
     'rounded-corners',
@@ -62,6 +66,7 @@ const PANEL_CLASSES = [
     'simple-taskbar-theme-light',
     'simple-taskbar-theme-dark',
     DARK_ON_LIGHT_CLASS,
+    OVERVIEW_CLASS,
     ...PANEL_EDGE_CLASSES,
     ...PANEL_BLUR_CLASSES,
     BORDER_DISABLED_CLASS,
@@ -87,6 +92,7 @@ export class PrimaryPanelThemeController {
     connectSignals(onWindowsXpThemeChanged) {
         Main.panel.connectObject(
             'notify::style-class', () => this.applyTransparency(),
+            'notify::pseudo-class', () => this._syncOverviewClass(),
             'notify::style', () => {
                 if (!this._applyingTransparency)
                     this._queueTransparencyRepair();
@@ -137,7 +143,10 @@ export class PrimaryPanelThemeController {
             this
         );
         this._themeContext.connectObject(
-            'changed', () => this.applyTheme(),
+            'changed', () => {
+                this.applyTheme();
+                this.queueBlurMyShellSync();
+            },
             this
         );
         this._stSettings.connectObject(
@@ -174,6 +183,7 @@ export class PrimaryPanelThemeController {
             light ? 'simple-taskbar-theme-light' : 'simple-taskbar-theme-dark'
         );
         setStyleClass(Main.panel, DARK_ON_LIGHT_CLASS, panelIsDarkOnLight(light));
+        this._syncOverviewClass();
         if (this._settings.get_boolean('windows-xp-theme-enabled'))
             Main.panel.add_style_class_name(XP_PANEL_CLASS);
         else
@@ -234,6 +244,7 @@ export class PrimaryPanelThemeController {
             syncPanelBlurCornerRadius(Main.panel, 0);
         removeStyleClasses(Main.panel, PANEL_CLASSES);
         Main.panel.set_style(this._oldPanelStyle);
+        restorePanelBlurPipeline();
     }
 
     destroy() {
@@ -260,6 +271,10 @@ export class PrimaryPanelThemeController {
         this._getPanelGeometry = null;
         this._getPanelEdgeGap = null;
         this._settings = null;
+    }
+
+    _syncOverviewClass() {
+        setStyleClass(Main.panel, OVERVIEW_CLASS, Main.panel.has_style_pseudo_class('overview'));
     }
 
     _queueTransparencyRepair() {

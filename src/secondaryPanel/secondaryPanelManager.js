@@ -4,6 +4,7 @@
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {
+    BLUR_MY_SHELL_PIPELINE_KEYS,
     blurMyShellHasKey,
     getBlurMyShellChildSettings,
     getBlurMyShellSettings,
@@ -31,7 +32,7 @@ export class SecondaryPanelManager extends PanelManagerBase {
             'panel'
         );
         this._blurMyShellPanelSettings = panelBlurSettings;
-        for (const key of ['corner-radius', 'rounded-corners']) {
+        for (const key of ['corner-radius', 'rounded-corners', ...BLUR_MY_SHELL_PIPELINE_KEYS]) {
             if (!blurMyShellHasKey(panelBlurSettings, key))
                 continue;
 

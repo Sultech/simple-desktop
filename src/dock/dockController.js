@@ -13,6 +13,7 @@ import {
     blurMyShellTintsWithPipelines,
     dockBlurIsActive,
     panelBlurIsActive,
+    syncDockBlurPipeline,
     syncPanelBlurCornerRadius,
 } from '../integration/blurMyShellRuntime.js';
 import {
@@ -38,6 +39,7 @@ import {constrainTaskbarSize, fitTaskbarToAvailableLength} from '../panel/panelL
 import {connectPanelAppearanceSignals} from '../panel/panelSettingsSignals.js';
 import {
     DARK_ON_LIGHT_CLASS,
+    OVERVIEW_CLASS,
     panelIsDarkOnLight,
     panelUsesLightTheme,
 } from '../themeUtils.js';
@@ -52,6 +54,7 @@ const PANEL_APPEARANCE_CLASSES = new Set([
     'simple-taskbar-theme-light',
     'simple-taskbar-theme-dark',
     DARK_ON_LIGHT_CLASS,
+    OVERVIEW_CLASS,
     'simple-taskbar-border-disabled',
 ]);
 
@@ -307,6 +310,7 @@ export class DockController {
             light && (!dockBlurActive || !blurMyShellTintsDock(blurMyShellTintsWithPipelines())),
             dockBlurActive ? true : undefined
         );
+        syncDockBlurPipeline(this._actor, light);
         syncPanelBlurCornerRadius(this._actor, cornerRadius);
         if (blurActive) {
             const borderStyle = panelBorderStyle(

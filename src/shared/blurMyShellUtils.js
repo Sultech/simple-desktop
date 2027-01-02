@@ -28,6 +28,18 @@ const BLUR_MY_SHELL_TINTED_DOCK_STYLES = [
     BLUR_MY_SHELL_DOCK_LIGHT,
     BLUR_MY_SHELL_DOCK_DARK,
 ];
+const BLUR_MY_SHELL_DEFAULT_PIPELINE = 'pipeline_default';
+const BLUR_MY_SHELL_TINTED_PIPELINES = [
+    'pipeline_default_light',
+    'pipeline_dock',
+    'pipeline_dock_light',
+];
+export const BLUR_MY_SHELL_PIPELINE_KEYS = [
+    'pipeline',
+    'pipeline-auto-mode',
+    'pipeline-light',
+    'pipeline-dark',
+];
 export const BLUR_MY_SHELL_DOCK_STYLES = [
     'transparent-dash',
     'light-dash',
@@ -125,12 +137,31 @@ export function blurMyShellPanelStyle(tintsWithPipelines) {
     return blurMyShellInt(panelSettings, 'style-panel', BLUR_MY_SHELL_PANEL_TRANSPARENT);
 }
 
+function untintedPipeline(settings, light) {
+    let key = 'pipeline';
+    if (settings.get_boolean('pipeline-auto-mode'))
+        key = light ? 'pipeline-light' : 'pipeline-dark';
+
+    const pipelineId = settings.get_string(key);
+    return BLUR_MY_SHELL_TINTED_PIPELINES.includes(pipelineId)
+        ? BLUR_MY_SHELL_DEFAULT_PIPELINE
+        : pipelineId;
+}
+
+export function blurMyShellPanelPipeline(light) {
+    return untintedPipeline(blurMyShellPanelSettings(), light);
+}
+
 function blurMyShellDockSettings() {
     return getBlurMyShellChildSettings(getBlurMyShellSettings(), 'dash-to-dock');
 }
 
 export function blurMyShellOverridesDockBackground() {
     return blurMyShellBoolean(blurMyShellDockSettings(), 'override-background');
+}
+
+export function blurMyShellDockPipeline(light) {
+    return untintedPipeline(blurMyShellDockSettings(), light);
 }
 
 export function blurMyShellDockStyle(tintsWithPipelines) {

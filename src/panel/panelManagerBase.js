@@ -2,6 +2,7 @@
 // Copyright (C) 2026 sultech
 
 import GLib from 'gi://GLib';
+import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -25,6 +26,7 @@ export class PanelManagerBase {
         this._spreadAppWindows = spreadAppWindows;
         this._openPreferences = openPreferences;
         this._panels = [];
+        this._themeContext = St.ThemeContext.get_for_stage(global.stage);
         this._rebuildId = 0;
         this._blurMyShellSyncId = 0;
     }
@@ -39,6 +41,7 @@ export class PanelManagerBase {
             this._blurMyShellSyncId = 0;
         }
         Main.extensionManager.disconnectObject(this);
+        this._themeContext.disconnectObject(this);
         this._destroyPanels();
         this._settings = null;
         this._appSystem = null;
@@ -48,6 +51,7 @@ export class PanelManagerBase {
         this._spreadAppWindows = null;
         this._openPreferences = null;
         this._panels = null;
+        this._themeContext = null;
     }
 
     _panelOptions(settings, monitor) {
@@ -100,6 +104,7 @@ export class PanelManagerBase {
             },
             this
         );
+        this._themeContext.connectObject('changed', () => this._queueBlurMyShellSync(), this);
     }
 
     _queueBlurMyShellSync() {
