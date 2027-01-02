@@ -553,8 +553,7 @@ export class PanelAutoHideController {
             return;
 
         this._fullscreenRevealController.restore();
-        if ((this._enabled() || this._dodgeActive) &&
-            !this._pointerIsInsidePanel())
+        if (this._enabled() || this._dodgeActive)
             this._scheduleHide();
     }
 
@@ -562,7 +561,7 @@ export class PanelAutoHideController {
         if (!this._canHide() ||
             this._overviewSuspended ||
             this._fullscreenRevealController.visibilityHeld || this._hidden ||
-            this._hideTimeoutId) {
+            this._hideTimeoutId || this._pointerIsInsidePanel()) {
             return;
         }
 
@@ -750,6 +749,8 @@ export class PanelAutoHideController {
         if (!this._hidden) {
             if (!this._pointerIsInsidePanel())
                 this._scheduleHide();
+            else if (this._canHide())
+                this._clearHideTimeout();
             return;
         }
 
