@@ -10,6 +10,11 @@ import {defaultPanelWindowsEnabled} from '../shared/panelApplicationVisibility.j
 import {watchBarLabels} from './panelLabels.js';
 import {SettingsPage} from './settingsSubpage.js';
 
+export function selectBarTabs(window, forDock) {
+    for (const selectTab of window._barPageTabs)
+        selectTab(forDock);
+}
+
 function addBarSettingsPage({
     window, settings, connectSettings, barTitles = null, title = barTitles[0], tooltip, iconName, availableInWindowsXp = false,
     panelAvailable = () => true, panelAvailabilityKeys = [], parentSection = null,
@@ -48,14 +53,15 @@ function addBarSettingsPage({
         watchBarLabels(settings, connectSettings, index => layout.setSectionTitle(section, barTitles[index]));
     const dockAvailable = () => settings.get_boolean('dock-mode');
 
-    for (const [button, root, label, isIncluded] of [
-        [panelButton, panel.page, panelLabel, panelAvailable],
-        [dockButton, dock.page, dockLabel, dockAvailable],
+    for (const [button, root, label, isIncluded, forDock] of [
+        [panelButton, panel.page, panelLabel, panelAvailable, false],
+        [dockButton, dock.page, dockLabel, dockAvailable, true],
     ]) {
         button.connect('toggled', () => {
             if (button.active)
                 stack.visible_child = root;
         });
+        button.connect('clicked', () => selectBarTabs(window, forDock));
         window._settingsSearch.addSubpage({
             page,
             row,
@@ -63,9 +69,7 @@ function addBarSettingsPage({
             isIncluded,
             extraPath: () => clamp.visible ? [label] : [],
             keywords: barTitles ?? [],
-            select: () => {
-                button.active = true;
-            },
+            select: () => selectBarTabs(window, forDock),
         });
     }
 

@@ -26,7 +26,7 @@ import {SettingsSignalTracker} from './src/prefs/settingsSignalTracker.js';
 import {SettingsSearchController} from './src/prefs/settingsSearchController.js';
 import {addFeaturesSection, addProfilesPage} from './src/prefs/featuresSection.js';
 import {addModesPage} from './src/prefs/panelModeGroup.js';
-import {addAppearancePage, addAppsSection, addAutoHidePage, addBarBehaviorPage, addItemsPage, addLocationsPage, addSizePage} from './src/prefs/panelSubpages.js';
+import {addAppearancePage, addAppsSection, addAutoHidePage, addBarBehaviorPage, addItemsPage, addLocationsPage, addSizePage, selectBarTabs} from './src/prefs/panelSubpages.js';
 import {PreferencesLayout} from './src/prefs/preferencesLayout.js';
 import {addAboutPage} from './src/prefs/aboutPage.js';
 import {createRoutedSettings} from './src/shared/routedSettings.js';
@@ -209,8 +209,7 @@ export default class SimpleTaskbarPreferences extends ExtensionPreferences {
             if (target === 'start-menu')
                 layout.showPage(startMenuPage);
             if (target === 'taskbar' || target === 'dock') {
-                for (const selectTab of window._barPageTabs)
-                    selectTab(target === 'dock');
+                selectBarTabs(window, target === 'dock');
                 size.show(target === 'dock');
             }
 
